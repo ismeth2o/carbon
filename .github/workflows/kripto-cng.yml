@@ -41,8 +41,8 @@ jobs:
         run: |
           python -m pytest -p no:cacheprovider -v -rs tests/test_telefon_esitleme_kripto.py 2>&1 | tee kripto-cng.txt
           test "${PIPESTATUS[0]}" -eq 0
-          grep -q "test_arka_uclar_ayni_girdiye_ayni_cikti PASSED" kripto-cng.txt
-          grep -q "test_ci_windows_iki_arka_uc_birlikte_sinanir PASSED" kripto-cng.txt
+          grep -qE "test_arka_uclar_ayni_girdiye_ayni_cikti(\[[a-z]+\])? PASSED" kripto-cng.txt
+          grep -qE "test_ci_windows_iki_arka_uc_birlikte_sinanir(\[[a-z]+\])? PASSED" kripto-cng.txt
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:

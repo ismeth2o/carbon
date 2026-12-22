@@ -91,8 +91,7 @@ def test_cng_karsilastirmasi_her_pr_da_windows_ta_zorunlu():
     assert j["runs-on"].startswith("windows") and "if" not in j
     adim = next(a for a in j["steps"] if "test_telefon_esitleme_kripto.py" in str(a.get("run", "")))
     assert adim["env"]["CARBON_CI_KRIPTO_KARSILASTIR"] == "1" and adim["shell"] == "bash"
-    assert "test_arka_uclar_ayni_girdiye_ayni_cikti PASSED" in adim["run"]
-    assert "test_ci_windows_iki_arka_uc_birlikte_sinanir PASSED" in adim["run"]
+    assert adim["run"].count(" PASSED\" kripto-cng.txt") == 2          # kaliplar: tests/test_ci_kripto_kalibi.py
     kurulum = next(a["run"] for a in j["steps"] if "pip install" in str(a.get("run", "")))
     assert "cryptography" in kurulum and "-c requirements-sabit.txt" in kurulum
 
