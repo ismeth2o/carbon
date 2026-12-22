@@ -8,22 +8,14 @@ set -u
 P=com.carbon.sayac
 K=com.opus.sayac
 APK=${1:-app-release-deneme.apk}
+. "$(dirname "$0")/oykunucu_ortak.sh"
 : > surec-olumu.txt
 HATA=0
 dogrula() { echo "HATA: $*" | tee -a surec-olumu.txt; HATA=1; }
 bilgi() { echo "bilgi: $*" | tee -a surec-olumu.txt; }
-dok() { timeout 25 adb shell uiautomator dump /sdcard/carbon_ui.xml > /dev/null 2>&1 || true; adb shell cat /sdcard/carbon_ui.xml 2>/dev/null | tr '>' '\n'; }
-ui_var() { dok | grep -qE "$1"; }
-ui_dok() {
-  local b
-  b=$(dok | grep -m1 -E "$1" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 || true)
-  [ -z "$b" ] && { bilgi "ekranda yok: $1"; return 1; }
-  set -- $(echo "$b" | tr -c '0-9' ' ')
-  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
-}
 # Ekrandaki ilk "s:dd:ss" ya da "dd:ss" süresi (sn); yoksa boş.
 ekran_suresi() {
-  dok | grep -oE 'text="([0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}"' | head -1 | tr -dc '0-9:\n' |
+  ekran_bul 'text=' | grep -oE 'text="([0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}"' | head -1 | tr -dc '0-9:\n' |
     awk -F: '{ if (NF == 3) print $1*3600 + $2*60 + $3; else if (NF == 2) print $1*60 + $2 }'
 }
 bitir() { echo "--- süreç ölümü denetimi ---"; cat surec-olumu.txt; exit $HATA; }
@@ -36,13 +28,13 @@ adb shell pm grant $P android.permission.POST_NOTIFICATIONS > /dev/null 2>&1 || 
 adb shell am start -W -n $P/$K.AnaEtkinlik > /dev/null 2>&1; sleep 5
 
 # Ders ekle ve başlat (PC yok: yerel ders).
-ui_dok 'text="Ders değiştir"' || ui_dok 'text="Listeden ders ekle"' || true; sleep 2
-ui_dok 'text="Yeni ders"' || true; sleep 2
-ui_dok 'text="Ders adı"' && { adb shell input text Deneme; sleep 1; }
-ui_dok 'text="Ekle"' || true; sleep 2
-if ! ui_dok 'text="Başlat"'; then bilgi "ders arayüzden başlatılamadı: denetim atlandı"; bitir; fi
-sleep 3
-if ! ui_var 'text="Duraklat"'; then bilgi "Başlat'tan sonra sayaç çalışmıyor görünmedi: denetim atlandı"; bitir; fi
+# Bir adım tutmazsa iş DÜŞER: atlanan denetim yeşil görünmesin.
+adim() { ui_dok "$1" || { dogrula "ders arayüzden başlatılamadı ($1 yok): denetim koşamadı"; bitir; }; sleep 2; }
+adim 'text="Ders ekle"'
+adim 'text="Ders adı"'; adb shell input text Deneme; sleep 1
+adim 'text="Ekle"'
+adim 'text="Başlat"'
+ui_var 'text="Duraklat"' || { dogrula "Başlat'tan sonra sayaç çalışmıyor"; bitir; }
 BAS=$(date +%s)
 sleep 25
 adb shell input keyevent KEYCODE_HOME; sleep 2
@@ -63,4 +55,10 @@ echo "öldürmeden beri geçen: ${GECEN} sn, ekrandaki süre: ${SURE:-okunamadı
 if [ -n "$SURE" ] && [ "$SURE" -lt $(( GECEN - 10 )) ]; then dogrula "ekrandaki süre gerçek çalışmadan kısa (kayıp)"; fi
 adb shell dumpsys notification --noredact 2>/dev/null | grep -q "pkg=$P" || dogrula "kalıcı ders bildirimi yok"
 adb logcat -d | grep -A20 "FATAL EXCEPTION" | grep -q "Process: $P," && dogrula "yayın yapısı çöktü (R8?)"
+
+# adb yedeği: allowBackup=false, yayın yapısından uygulama verisi çıkmamalı.
+adb shell input keyevent KEYCODE_HOME
+yedekte_veri_var zorlama-yedek.ab | tee -a surec-olumu.txt; YEDEK=${PIPESTATUS[0]}
+[ "$YEDEK" = 0 ] && dogrula "yayın yapısının adb yedeğinde uygulama verisi var"
+[ "$YEDEK" -ge 2 ] && dogrula "adb yedeği denenemedi: denetim koşamadı"
 bitir

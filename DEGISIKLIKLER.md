@@ -16,6 +16,8 @@ Bu sürüm "çinlisayaç - gelistirme" sürümünün kopyasından geliştirildi.
 - **Vazgeçme:** ertesi güne ertelenen bir ayarı eski değerine çevirip kaydedersen bekleyen değişiklik iptal olur.
 - **Telefonda başka VPN:** engel kapalıyken Carbon artık açtığın başka VPN'i kapatmaz. Engel açıkken ikisi birlikte
   çalışamaz (Android tek VPN'e izin verir); Carbon engel süresince VPN'i geri alır.
+- **Telefonda bellek temizleyici:** bir temizleyici uygulama Carbon'u arka planda kapatırsa süren ders artık
+  duraklamaz. Ayarlar'dan "Zorla durdur" dersi eskisi gibi duraklatır.
 - **Telefon Ana sayfa:** hiç ders yokken ortada "İlk dersini ekle" ve "Ders ekle" tuşu çıkar. Mola kartı ne kadar daha
   çalışınca mola kazanacağını söyler. Günün akışı gün başlangıcından (04:00) başlar, planlı saatler kesikli görünür.
 - **Telefon Engel sayfası:** başka bir VPN açıksa kart bunu ve engeli açarsan o VPN'in kapanacağını yazar.

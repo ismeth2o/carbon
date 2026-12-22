@@ -25,6 +25,9 @@ const val GUNCELLEME_ONCE_PAYI_MS = 120_000L
 const val GUNCELLEME_SONRA_PAYI_MS = 30_000L
 
 private val GUNCELLEME_IZLERI = listOf("replace", "install", "update", "upgrade", "pkg", "package", "dexopt", "split")
+/** "kill background": `killBackgroundProcesses` (bellek temizleyici uygulamalar). Android bunu da REASON_USER_REQUESTED
+ * diye bildirir; Ayarlar'daki "Zorla durdur"un açıklaması farklıdır ("stop com... due to from pid N"). */
+private val TEMIZLEYICI_IZLERI = listOf("kill background")
 private val URETICI_IZLERI = listOf(
     "miui", "xiaomi", "securitycenter", "powerkeeper", "greenguard", "clean", "battery", "memory", "lowmem", "boost",
     "oneclick", "smartpower", "hans", "freeze",
@@ -40,7 +43,7 @@ fun kullaniciKapanisiMi(
 ): Boolean {
     if (!kullaniciIstedi || paketGuncellendi) return false
     val a = aciklama?.lowercase(Locale.ROOT).orEmpty()
-    if (GUNCELLEME_IZLERI.any { it in a } || URETICI_IZLERI.any { it in a }) return false
+    if ((GUNCELLEME_IZLERI + TEMIZLEYICI_IZLERI + URETICI_IZLERI).any { it in a }) return false
     if (sonGuncellemeMs != null && zamanMs >= sonGuncellemeMs - GUNCELLEME_ONCE_PAYI_MS &&
         zamanMs <= sonGuncellemeMs + GUNCELLEME_SONRA_PAYI_MS) return false
     return true

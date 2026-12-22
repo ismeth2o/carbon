@@ -5,6 +5,7 @@ set -u
 # beri ikisi farklı: bileşenler "$P/$K.Sinif" biçiminde, tuş eylemleri "$K.SAYAC.*" (SayacEylemAlicisi.EYLEM_ONEKI).
 P=com.carbon.sayac
 K=com.opus.sayac
+. "$(dirname "$0")/oykunucu_ortak.sh"
 adb install -r -g app-debug.apk || { echo "APK kurulamadı"; exit 1; }
 # Denemeler yanlış pakete gitmesin: paket kurulu ve başlatıcı etkinlik açılıyor olmalı (yoksa her şey boşa "geçer").
 adb shell pm list packages "$P" | tr -d '\r' | grep -qx "package:$P" || { echo "paket kurulu değil: $P"; exit 1; }
@@ -48,33 +49,23 @@ adb shell cmd jobscheduler run -f $P 4201 >> zorlama-disa-kapali.txt 2>&1; sleep
 # ======================================================================================================================
 # Saldırı benzetimi (2026-12-11). Her denetim kendi zorlama-*.txt dosyasına yazar ve betiği durdurmaz (|| true).
 # Tur 2 (B13): beklenen sonuçlar `dogrula` ile zorlama-dogrulama.txt'ye yazılır ve sonda işi DÜŞÜRÜR (eskiden yalnız
-# çökme / ANR / monkey sayılıyordu): adb yedeğinde uygulama verisi olmamalı, tuhaf niyetler süreci öldürmemeli, engel
-# açıldıysa zorla durdurma + yeniden açılış ve saatin ileri alınması onu kapatmamalı. Engelin arayüzden açılması
-# öykünücüde tutmazsa (dokunuş bulunamadı) engelle ilgili iki denetim atlanır ve bu da günlüğe yazılır.
+# çökme / ANR / monkey sayılıyordu): tuhaf niyetler süreci öldürmemeli, engel
+# açıldıysa zorla durdurma + yeniden açılış ve saatin ileri alınması onu kapatmamalı. Engel arayüzden açılamazsa iş
+# DÜŞER (eskiden denetimler sessizce atlanıyordu). adb yedeği yayın yapısında sınanır: surec_olumu.sh.
 # Sistem hâli (saat, saat dilimi, uçak modu, kullanıcılar) denetimden sonra geri alınır.
 : > zorlama-dogrulama.txt
 dogrula() { echo "HATA: $*" | tee -a zorlama-dogrulama.txt; }
-vpn_acik() { [ "$(adb shell dumpsys activity services $P 2>/dev/null | grep -c "OpusVpnServisi" || true)" != "0" ]; }
+vpn_acik() { vpn_servisi_acik; }
 adb logcat -d > zorlama-logcat-1.txt 2>/dev/null || true
 
 canli() { adb shell pidof $P > /dev/null 2>&1 && echo "süreç: canlı" || echo "süreç: YOK"; }
 vpn_durum() {
   local s u
-  s=$(adb shell dumpsys activity services $P 2>/dev/null | grep -c "OpusVpnServisi" || true)
-  u=$(adb shell dumpsys connectivity 2>/dev/null | grep "Transports: VPN" | grep -o "Uids: <[^>]*>" | sort -u | tr '\n' ' ')
-  echo "vpn servisi kaydı: ${s:-0} · VPN ağı uid aralığı: ${u:-YOK}"
+  s=$(vpn_servisi_acik && echo açık || echo kapalı)
+  u=$(adb shell dumpsys connectivity 2>/dev/null | grep "NetworkAgentInfo{.*VPN CONNECTED" | grep -o "Uids: <[^>]*>" | sort -u | tr '\n' ' ')
+  echo "vpn servisi: $s · VPN ağı uid aralığı: ${u:-YOK}"
 }
 erisilebilirlik() { adb shell dumpsys accessibility 2>/dev/null | grep -iE "opus|Bound services|Enabled services" | head -6; }
-# Ekrandaki ilk eşleşen düğüme dokunur (uiautomator dökümü; Compose düğümleri metinle görünür). Bulamazsa 1.
-ui_dok() {
-  local b
-  timeout 25 adb shell uiautomator dump /sdcard/opus_ui.xml > /dev/null 2>&1 || true
-  b=$(adb shell cat /sdcard/opus_ui.xml 2>/dev/null | tr '>' '\n' | grep -m1 -E "$1" \
-      | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 || true)
-  [ -z "$b" ] && { echo "ekranda yok: $1"; return 1; }
-  set -- $(echo "$b" | tr -c '0-9' ' ')
-  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
-}
 cihaz_saati_kur() { adb shell "date -u $(date -u -d @"$1" +%m%d%H%M%Y.%S)" 2>&1 | tail -1; }
 
 # 6) Kötü niyetli uygulama yüzeyi (kabuk kullanıcısı = başka uygulama gibi; kök YOK).
@@ -101,46 +92,23 @@ cihaz_saati_kur() { adb shell "date -u $(date -u -d @"$1" +%m%d%H%M%Y.%S)" 2>&1 
   adb shell bmgr enable true > /dev/null 2>&1 || true
   adb shell bmgr backupnow $P 2>&1 | tail -3
 } > zorlama-saldiri-uygulama.txt 2>&1 || true
-{
-  echo "== adb backup (onay ekranında 'yedekle'ye basılır; uygulama verisi gelmemeli) =="
-  rm -f zorlama-yedek.ab
-  ( timeout 40 adb backup -noapk -f zorlama-yedek.ab $P > /dev/null 2>&1 & )
-  sleep 4
-  ui_dok 'text="(Back up my data|BACK UP MY DATA|Verilerimi yedekle|VERİLERİMİ YEDEKLE)"' || adb shell input keyevent KEYCODE_BACK
-  sleep 8
-  echo "yedek dosyası: $(wc -c < zorlama-yedek.ab 2>/dev/null || echo 0) bayt (boş yedek ~50 bayt)"
-  if [ -s zorlama-yedek.ab ]; then
-    python3 - zorlama-yedek.ab <<'PY' || true
-import sys, zlib, io, tarfile
-v = open(sys.argv[1], "rb").read()
-bas = v.split(b"\n", 4)
-govde = bas[4] if len(bas) > 4 else b""
-try:
-    t = tarfile.open(fileobj=io.BytesIO(zlib.decompress(govde)))
-    adlar = [m.name for m in t.getmembers()]
-    print("yedekteki dosyalar:", adlar[:20] or "yok")
-    if any("/sp/" in a or "/f/" in a or "/db/" in a for a in adlar):
-        print("YEDEKTE_UYGULAMA_VERISI")
-except Exception as e:
-    print("yedek açılamadı / boş:", type(e).__name__)
-PY
-  fi
-} >> zorlama-saldiri-uygulama.txt 2>&1 || true
 adb shell input keyevent KEYCODE_HOME
 
 # 7) Elle engeli aç (VPN izni önceden verilir; uygulama içinden "Engel" › 25 dk › anahtar).
 {
+  # Rastgele dokunuşlar engeli açmış ya da pencere bırakmış olabilir: temiz veriyle başla (anahtar yanlışlıkla kapatılmasın).
+  adb shell pm clear $P 2>&1; adb shell pm grant $P android.permission.POST_NOTIFICATIONS 2>&1
   adb shell appops set $P ACTIVATE_VPN allow 2>&1
   adb shell am start -W -n $P/$K.AnaEtkinlik > /dev/null 2>&1; sleep 3
   ui_dok 'text="Engel"'; sleep 2
   ui_dok 'text="25 dk"'; sleep 1
   ui_dok 'checkable="true"'; sleep 2
-  ui_dok 'text="(OK|Tamam|TAMAM)"' > /dev/null 2>&1 || true
+  ui_dok 'text="(OK|Tamam|TAMAM)"' - > /dev/null 2>&1 || true
   sleep 4
   echo "== engel açıldıktan sonra =="; vpn_durum; canli
 } > zorlama-saldiri-kullanici.txt 2>&1 || true
 ENGEL_ACIK=0; vpn_acik && ENGEL_ACIK=1
-[ "$ENGEL_ACIK" = 1 ] || echo "bilgi: engel arayüzden açılamadı; engel denetimleri atlandı" >> zorlama-dogrulama.txt
+[ "$ENGEL_ACIK" = 1 ] || dogrula "engel arayüzden açılamadı: engel denetimleri koşamadı"
 
 # 8) Kullanıcının kendisi atlatmaya çalışır.
 {
@@ -177,7 +145,7 @@ ENGEL_ACIK=0; vpn_acik && ENGEL_ACIK=1
     adb shell am start-user -w $ID 2>&1 | tail -1; sleep 3
     adb shell pm list packages --user $ID $P 2>&1 | head -2
     vpn_durum
-    adb shell dumpsys connectivity 2>/dev/null | grep "Transports: VPN" | grep -q "${ID}00000" \
+    adb shell dumpsys connectivity 2>/dev/null | grep "NetworkAgentInfo{.*VPN CONNECTED" | grep -q "${ID}00000" \
       && echo "SONUÇ: VPN bu kullanıcıyı kapsıyor" || echo "SONUÇ: VPN bu kullanıcıyı KAPSAMIYOR (o profilde DNS engeli yok)"
     adb shell pm remove-user $ID 2>&1 | tail -1
   else
@@ -230,7 +198,6 @@ REDDI=$(cat zorlama-disa-kapali.txt zorlama-izin-reddi.txt | grep -ciE "not expo
 BULUNAMADI=$(grep -ciE "unable to resolve|not found|does not exist|no such" zorlama-disa-kapali.txt || true)
 echo "dışa kapalı ret satırı: $REDDI · bulunamayan bileşen: $BULUNAMADI"
 if [ "${REDDI:-0}" = "0" ] || [ "${BULUNAMADI:-0}" != "0" ]; then echo "Dışa kapalı denemesi bir şey sınamadı."; exit 1; fi
-grep -q "YEDEKTE_UYGULAMA_VERISI" zorlama-saldiri-uygulama.txt && dogrula "adb yedeğinde uygulama verisi var"
 grep -q "süreç: YOK" zorlama-saldiri-uygulama.txt && dogrula "tuhaf bir niyet uygulama sürecini öldürdü"
 echo "--- doğrulama ---"; cat zorlama-dogrulama.txt
 if grep -q "^HATA:" zorlama-dogrulama.txt; then exit 1; fi

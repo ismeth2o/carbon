@@ -9,6 +9,7 @@ P=com.carbon.sayac
 K=com.opus.sayac
 S=$P/$K.engel.UygulamaIciServis
 YT=com.google.android.youtube
+. "$(dirname "$0")/oykunucu_ortak.sh"
 
 bolum() { echo; echo "==================== $* ===================="; }
 canli() { adb shell pidof $P > /dev/null 2>&1 && echo "süreç: canlı (pid $(adb shell pidof $P | tr -d '\r'))" || echo "süreç: YOK"; }
@@ -25,13 +26,12 @@ odak() {
 engelleri_gec() {
   local i x
   for i in 1 2 3; do
-    timeout 25 adb shell uiautomator dump /sdcard/opus_ui.xml > /dev/null 2>&1 || return 0
-    x=$(adb shell cat /sdcard/opus_ui.xml 2>/dev/null)
+    x=$(ekran_dok) || return 0
     if echo "$x" | grep -q 'aerr_wait'; then
       echo "(ANR kutusu: $(echo "$x" | grep -o 'text="[^"]*responding"' | head -1) -> Bekle)"
-      ui_dok 'resource-id="android:id/aerr_wait"' > /dev/null; sleep 3
+      ui_dok 'resource-id="android:id/aerr_wait"' - > /dev/null; sleep 3
     elif echo "$x" | grep -q 'permission_deny_button'; then
-      echo "(izin kutusu -> İzin verme)"; ui_dok 'resource-id="com.android.permissioncontroller:id/permission_deny_button"' > /dev/null; sleep 2
+      echo "(izin kutusu -> İzin verme)"; ui_dok 'resource-id="com.android.permissioncontroller:id/permission_deny_button"' - > /dev/null; sleep 2
     elif echo "$x" | grep -q 'com.android.chrome:id/fre_'; then
       echo "(Chrome karşılama ekranı -> geri)"; adb shell input keyevent KEYCODE_BACK; sleep 2
     else
@@ -39,20 +39,10 @@ engelleri_gec() {
     fi
   done
 }
-ui_dok() {
-  local b
-  timeout 25 adb shell uiautomator dump /sdcard/opus_ui.xml > /dev/null 2>&1 || true
-  b=$(adb shell cat /sdcard/opus_ui.xml 2>/dev/null | tr '>' '\n' | grep -m1 -E "$1" \
-      | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 || true)
-  [ -z "$b" ] && { echo "ekranda yok: $1"; return 1; }
-  set -- $(echo "$b" | tr -c '0-9' ' ')
-  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
-}
 # Ekrandaki metinler / kimlikler (son ui_dok ya da yeni döküm).
 ui_metin() {
-  timeout 25 adb shell uiautomator dump /sdcard/opus_ui.xml > /dev/null 2>&1 || { echo "(ui dökümü alınamadı)"; return; }
-  adb shell cat /sdcard/opus_ui.xml 2>/dev/null | tr '>' '\n' \
-    | grep -oE '(text|content-desc|resource-id)="[^"]+"|checked="true"' | grep -v '=""' | head -70 | tr '\n' ' '
+  local x; x=$(ekran_dok) || { echo "(ui dökümü alınamadı)"; return; }
+  echo "$x" | grep -oE '(text|content-desc|resource-id)="[^"]+"|checked="true"' | grep -v '=""' | head -70 | tr '\n' ' '
   echo
 }
 engel_hali() {
@@ -87,14 +77,15 @@ echo "-- Engel sayfası --"; ui_metin
 ui_dok 'text="25 dk"'; sleep 1
 ui_dok 'checkable="true"'; sleep 3
 echo "-- anahtardan sonra --"; ui_metin
-ui_dok 'text="(OK|Tamam|TAMAM)"' && sleep 3
-if ! adb shell cat /sdcard/opus_ui.xml 2>/dev/null | grep -q 'checkable="true" checked="true"'; then
+ui_dok 'text="(OK|Tamam|TAMAM)"' - && sleep 3
+if ! vpn_servisi_acik; then
   # İlk dokunuş VPN izni isteğine gitmiş olabilir (durum VpnIzniYok idi): bir kez daha.
   adb shell am start -W -n $P/$K.AnaEtkinlik > /dev/null 2>&1; sleep 2
   ui_dok 'checkable="true" checked="false"'; sleep 3
-  ui_dok 'text="(OK|Tamam|TAMAM)"' && sleep 3
+  ui_dok 'text="(OK|Tamam|TAMAM)"' - && sleep 3
 fi
 echo "-- son hâl --"; ui_metin
+vpn_servisi_acik && ENGEL_ACIK=1 || ENGEL_ACIK=0; echo "engel açık: $ENGEL_ACIK"
 engel_hali
 adb shell dumpsys activity services $P 2>/dev/null | grep -E "ServiceRecord|OpusVpnServisi" | head -4
 canli
@@ -119,12 +110,12 @@ echo "-- YouTube ekranı --"; ui_metin
 sleep 4; echo "-- döküm sonrası servis --"; erisim
 # Karşılama / giriş istemleri varsa geç.
 for t in 'text="(Skip|SKIP|Not now|NOT NOW|No thanks|NO THANKS|Dismiss|Got it|GOT IT|Accept all|ACCEPT ALL|Reject all)"'; do
-  ui_dok "$t" && sleep 3
+  ui_dok "$t" - && sleep 3
 done
 
 bolum "5) Shorts sekmesine dokun"
 adb logcat -d > erisim-logcat-oncesi.txt 2>/dev/null || true
-if ui_dok '(content-desc|text)="Shorts"'; then
+if ui_dok '(content-desc|text)="Shorts"' -; then
   for i in 1 2 3 4 5 6; do sleep 2; echo "[$((i*2)) sn] $(odak | tr -s ' ' | tr '\n' ' ')"; done
   echo "-- Shorts sonrası servis (dökümsüz) --"; erisim; canli
   yukari; sleep 2
@@ -199,4 +190,5 @@ HATA=0
 if grep -A2 "FATAL EXCEPTION" erisim-logcat-tum.txt | grep -q "Process: $P,"; then echo "HATA: uygulama çöktü"; HATA=1; fi
 if grep -q "ANR in $P" erisim-logcat-tum.txt; then echo "HATA: uygulama yanıt vermedi (ANR)"; HATA=1; fi
 if [ "${SERVIS_ETKIN:-0}" != "1" ]; then echo "HATA: erişilebilirlik servisi etkinleşmedi"; HATA=1; fi
+if [ "${ENGEL_ACIK:-0}" != "1" ]; then echo "HATA: engel arayüzden açılamadı: Shorts denemesi bir şey sınamadı"; HATA=1; fi
 exit $HATA

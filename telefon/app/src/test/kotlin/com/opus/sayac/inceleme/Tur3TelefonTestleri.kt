@@ -191,6 +191,8 @@ fun tur3TelefonTestleri() {
         esit(false, k("replace pkg"))                                        // AOSP güncelleme açıklaması
         esit(false, k("installPackageLI"))
         esit(false, k("com.miui.securitycenter clean"))                      // üretici temizleyicisi
+        esit(false, k("kill background"))                                    // bellek temizleyici uygulama (öykünücüde ölçüldü)
+        esit(true, k("stop com.carbon.sayac due to from pid 11547"))         // Zorla durdur'un gerçek açıklaması
         esit(false, k(null, paket = true))                                   // API 34 REASON_PACKAGE_UPDATED
         esit(false, k("from pid 1", istedi = false))                         // bellek/çökme vb.
         esit(true, k(null, guncelleme = null))                               // açıklama ve kurulum anı yok: eski kural
