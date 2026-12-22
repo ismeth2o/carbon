@@ -1,0 +1,21 @@
+{
+  "disableAllHooks": true,
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Edit",
+      "Write",
+      "MultiEdit",
+      "NotebookEdit",
+      "Bash",
+      "PowerShell",
+      "Read",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "WebSearch",
+      "mcp__claude-in-chrome"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
+  }
+}

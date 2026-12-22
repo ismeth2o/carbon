@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- engel/UygulamaIciServis. packageNames: engel/UygulamaIciKurallar.PAKETLER ile AYNI tutulmalı. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/erisilebilirlik_aciklama"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="200"
+    android:packageNames="com.google.android.youtube,app.revanced.android.youtube,app.rvx.android.youtube,com.vanced.android.youtube,com.instagram.android,com.zhiliaoapp.musically,com.ss.android.ugc.trill,com.zhiliaoapp.musically.go,com.android.chrome,com.microsoft.emmx,com.brave.browser,com.sec.android.app.sbrowser,org.mozilla.firefox,com.opera.browser,com.mi.globalbrowser"
+    android:summary="@string/erisilebilirlik_ozet" />

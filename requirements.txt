@@ -1,0 +1,10 @@
+# Uygulamanin gerektirdigi paketler. Kurulacak SURUMLERI requirements-sabit.txt soyler; ikisi birlikte verilir:
+#   pip install -c requirements-sabit.txt -r requirements.txt
+# install.ps1 bu dosyayi okur: PySide6 her zaman kurulur; kamera paketleri yalniz kamera takibi secilince; pytest hic.
+PySide6>=6.12
+# Kamera takibi (istege bagli; kurulu degilse uygulamanin kamera disindaki her yeri calisir)
+opencv-python>=4.8
+mediapipe>=0.10.14
+ultralytics>=8.3
+# Gelistirme ve testler (kurulumda kullanilmaz)
+pytest>=7.0

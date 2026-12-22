@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telefon karanlık modundayken açılış penceresi ve widget: Gece paleti (ui/tema/Renkler.kt Palet.GECE ile aynı). -->
+    <color name="bg_window">#FF15171D</color>
+    <color name="kagit">#FF21242C</color>
+    <color name="kenar">#FF383C48</color>
+    <color name="durum_calisma">#FF35C987</color>
+    <color name="yazi_yesil">#FF5FD9A0</color>
+    <color name="dolgu">#FF2A2D36</color>
+    <color name="metin_birincil">#FFEFECE4</color>
+    <color name="metin_ikincil">#FFA6AAB6</color>
+</resources>

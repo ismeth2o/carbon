@@ -1,0 +1,20 @@
+{
+  "_aciklama": "Kamera modellerinin SABIT surumlu indirme adresi ve SHA-256 ozeti. install.ps1 indirdigi dosyayi, takipkamera/model_yukleme.py de acmadan once dosyayi bu ozetle karsilastirir; uymazsa dosya kullanilmaz. Yeni model surumu eklerken: dosyayi resmi adresinden indir, 'python -c \"import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())\" DOSYA' ile ozeti al, adresi ve ozeti birlikte guncelle. Ozetler 2026-12-20'de resmi adreslerden indirilen dosyalardan hesaplandi.",
+  "modeller": {
+    "yolo11x.pt": {
+      "adres": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x.pt",
+      "sha256": "7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24",
+      "boyut": 114636239
+    },
+    "yolo11x-pose.pt": {
+      "adres": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11x-pose.pt",
+      "sha256": "013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8",
+      "boyut": 118481010
+    },
+    "hand_landmarker.task": {
+      "adres": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "boyut": 7819105
+    }
+  }
+}

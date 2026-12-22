@@ -1,0 +1,3 @@
+# Site engeli yardımcı betiklerinin SHA-256 karmaları kur/kaldır betiklerine gömülüdür. Windows'ta Git satır sonlarını
+# CRLF'ye çevirirse karma tutmaz ve kurulum durur; bu yüzden bu betikler her makinede LF olarak çıkarılır.
+eklentiler/site_engeli/yardimci/*.ps1 text eol=lf

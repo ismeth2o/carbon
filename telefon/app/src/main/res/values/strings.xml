@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uygulama_adi">Carbon</string>
+    <string name="erisilebilirlik_etiket">Carbon: uygulama içi engel</string>
+    <string name="erisilebilirlik_ozet">Ders sürerken Shorts, Reels ve TikTok açılınca geri çıkar</string>
+    <string name="erisilebilirlik_aciklama">Ders sürerken ya da engel açıkken YouTube Shorts, Instagram Reels ve TikTok ekranda görününce Carbon seni oradan çıkarır; tarayıcıda açılan Shorts ve Reels sayfalarından da. Yalnız bu uygulamaları ve tarayıcıların adres çubuğunu izler; ekranda gördüklerini kaydetmez ve hiçbir yere göndermez. Ders bitince hiçbir şey yapmaz.</string>
+    <string name="pencere_aciklama">Ders sayacını ana ekranda gösterir</string>
+</resources>

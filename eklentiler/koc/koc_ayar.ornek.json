@@ -1,0 +1,38 @@
+{
+  "disableAllHooks": true,
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Read(~/.claude/**)",
+      "Read(~/.ssh/**)",
+      "Edit",
+      "Write",
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch",
+      "mcp__claude-in-chrome",
+      "Read(//c/Beyin/.claude/**)",
+      "Read(//c/Beyin/**/*_kisisel.md)",
+      "Read(//c/Beyin/**/Journal*)",
+      "Read(//c/Beyin/**/Last-Session*)",
+      "Read(//c/Beyin/**/Threads*)",
+      "Read(//c/Beyin/Companion/Journal*)",
+      "Read(//c/Beyin/Companion/Last-Session*)",
+      "Read(//c/Beyin/Companion/Threads*)",
+      "Read(//C:/Beyin/.claude/**)",
+      "Read(//C:/Beyin/**/*_kisisel.md)",
+      "Read(//C:/Beyin/**/Journal*)",
+      "Read(//C:/Beyin/**/Last-Session*)",
+      "Read(//C:/Beyin/**/Threads*)",
+      "Read(//C:/Beyin/Companion/Journal*)",
+      "Read(//C:/Beyin/Companion/Last-Session*)",
+      "Read(//C:/Beyin/Companion/Threads*)",
+      "Read(%LOCALAPPDATA%/Programs/Carbon/derslik.db)",
+      "Read(%LOCALAPPDATA%/Programs/Carbon/derslik.db-wal)",
+      "Read(%LOCALAPPDATA%/Programs/Carbon/derslik.db-shm)",
+      "Read(%LOCALAPPDATA%/Programs/Carbon/derslik.db-journal)"
+    ],
+    "blockReadsOutsideWorkingDirectories": true
+  }
+}

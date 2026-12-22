@@ -1,0 +1,72 @@
+# Ajan calisma notlari ve ekran goruntuleri (kisisel veri iceren ekranlar)
+.calisma/
+
+# --- Sifre, anahtar, gizli bilgi ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets*
+credentials*
+keystore.properties
+signing.properties
+google-services.json
+GoogleService-Info.plist
+*.hprof
+*.env
+id_rsa*
+id_ed25519*
+.claude/settings.local.json
+
+# --- Kisisel veri (gercek kullanici verisi) ---
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.db.lock
+*.sqlite
+*.sqlite3
+data/
+veri_aktarim/
+koc/oneriler/gelen/*
+koc/oneriler/islenen/*
+koc/oneriler/gelen_web/*
+!koc/oneriler/**/.gitkeep
+*.log
+# Kocun calisirken yazdigi klasorler: koc_ayar.json her istekte secili moda gore yeniden uretilir (izlenmez).
+# Ornek icerik: eklentiler/koc/koc_ayar.ornek.json (calisma klasorunun DISINDA; Koç onu okumaz).
+eklentiler/koc/calisma/
+eklentiler/koc/kapi_calisma/
+eklentiler/koc/calisma_denetci/
+anahtar.txt
+
+# --- Buyuk model dosyalari ---
+*.pt
+*.pth
+*.onnx
+*.task
+*.tflite
+*.safetensors
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Android / build ciktilari ---
+*.apk
+*.aab
+build/
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.iml
+mapping.txt
+kayitlar/

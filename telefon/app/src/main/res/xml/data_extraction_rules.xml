@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  API 31+ yedek/aktarım kuralları (allowBackup=false yalnız eski bulut yedeğini kapatır; cihazdan cihaza aktarımı
+  bu dosya kapatır). Dışarıda kalanlar:
+  - opus_esitleme_v2: Keystore ile sarılı eşitleme anahtarı + PC adresi (yeni cihazda açılamaz; çöp taşınmasın).
+  - opus_engel: engel hâli + PC kiraları; saat tabanı olmadan yanlış yorumlanır.
+  - opus_engel_saat: saat tabanı açılış sayacına (BOOT_COUNT) bağlı; başka cihazda anlamsız.
+  - sayac_capasi: ders sayacının çapası (BOOT_COUNT + açılıştan geçen süre); yeni cihazda açılış sayacı ve geçen süre
+    denk düşerse süren ders yanlış çapayla sürerdi (bulgu 11). Yoksa sayaç güvenli saatle yeniden çapalanır.
+  - opus_kapanis: bu cihazın Android süreç kapanışlarının işlenmiş kaydı; başka cihazın kapanış geçmişiyle eşleşmez.
+  - opus_engel_olay: engel kırılma defteri (bu cihazın olayları; PC'ye bu cihazdan gider).
+  - opus_koruma: eski Koruma kartının okumaları (kart ve kodu tur 2'de silindi; eski kurulumlarda kalan dosya taşınmasın).
+  - opus_suren: SÜREN dersin kaydı (tur 2, B8). Yeni cihaza gelirse kapanış geçmişi ve önceki açılış kaydı gelmediği için
+    ders "kesintisiz sürmüş" sayılır ve aktarımın süresi çalışma olurdu. Biten dersler (oturumlar.txt) taşınır.
+  - durtuler.json (files/): dürtü günlüğü; yalnız bu cihazda.
+  - pc_gecmis.txt (files/): PC'den gelen ders geçmişi özeti; yalnız bu cihazda, PC'den yeniden çekilir.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="opus_esitleme_v2.xml" />
+        <exclude domain="sharedpref" path="opus_engel_saat.xml" />
+        <exclude domain="sharedpref" path="sayac_capasi.xml" />
+        <exclude domain="sharedpref" path="opus_kapanis.xml" />
+        <exclude domain="sharedpref" path="opus_engel.xml" />
+        <exclude domain="sharedpref" path="opus_koruma.xml" />
+        <exclude domain="sharedpref" path="opus_engel_olay.xml" />
+        <exclude domain="sharedpref" path="opus_suren.xml" />
+        <exclude domain="file" path="pc_gecmis.txt" />
+        <exclude domain="file" path="durtuler.json" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="opus_esitleme_v2.xml" />
+        <exclude domain="sharedpref" path="opus_engel_saat.xml" />
+        <exclude domain="sharedpref" path="sayac_capasi.xml" />
+        <exclude domain="sharedpref" path="opus_kapanis.xml" />
+        <exclude domain="sharedpref" path="opus_engel.xml" />
+        <exclude domain="sharedpref" path="opus_koruma.xml" />
+        <exclude domain="sharedpref" path="opus_engel_olay.xml" />
+        <exclude domain="sharedpref" path="opus_suren.xml" />
+        <exclude domain="file" path="pc_gecmis.txt" />
+        <exclude domain="file" path="durtuler.json" />
+    </device-transfer>
+</data-extraction-rules>

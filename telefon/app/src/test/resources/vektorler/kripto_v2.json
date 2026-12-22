@@ -1,0 +1,507 @@
+{
+ "aciklama": "Opus telefon eşitleme v2 kripto test vektörleri. PC (tests/test_telefon_esitleme_kripto.py) ve Android aynı dosyayı kullanır. Resmi vektörler yalnız VERİ olarak alındı (kod indirilmedi/çalıştırılmadı); her vektörün 'kaynak' alanı dosya ve sırasını belirtir. Onaltılık değerler küçük harf.",
+ "kaynaklar": {
+  "NIST CAVP ECDH": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/components/ecccdhtestvectors.zip",
+  "NIST CAVP GCM": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+  "Wycheproof HKDF": "https://raw.githubusercontent.com/C2SP/wycheproof/main/testvectors_v1/hkdf_sha384_test.json",
+  "Wycheproof ECDH": "https://raw.githubusercontent.com/C2SP/wycheproof/main/testvectors_v1/ecdh_secp384r1_ecpoint_test.json",
+  "RFC 3526 grup 15": "https://www.rfc-editor.org/rfc/rfc3526#section-4"
+ },
+ "modp3072": {
+  "kaynak": "RFC 3526 bölüm 4 (3072-bit MODP, grup 15); p = 2^3072 - 2^3008 - 1 + 2^64 * ([2^2942 pi] + 1690314)",
+  "p": "ffffffffffffffffc90fdaa22168c234c4c6628b80dc1cd129024e088a67cc74020bbea63b139b22514a08798e3404ddef9519b3cd3a431b302b0a6df25f14374fe1356d6d51c245e485b576625e7ec6f44c42e9a637ed6b0bff5cb6f406b7edee386bfb5a899fa5ae9f24117c4b1fe649286651ece45b3dc2007cb8a163bf0598da48361c55d39a69163fa8fd24cf5f83655d23dca3ad961c62f356208552bb9ed529077096966d670c354e4abc9804f1746c08ca18217c32905e462e36ce3be39e772c180e86039b2783a2ec07a28fb5c55df06f4c52c9de2bcbf6955817183995497cea956ae515d2261898fa051015728e5a8aaac42dad33170d04507a33a85521abdf1cba64ecfb850458dbef0a8aea71575d060c7db3970f85a6e1e4c7abf5ae8cdb0933d71e8c94e04a25619dcee3d2261ad2ee6bf12ffa06d98a0864d87602733ec86a64521f2b18177b200cbbe117577a615d6c770988c0bad946e208e24fa074e5ab3143db5bfce0fd108e4b82d120a93ad2caffffffffffffffff",
+  "g": 2
+ },
+ "ecdh_p384_cavp": [
+  {
+   "kaynak": "NIST CAVP KAS ECC CDH Primitive, KAS_ECC_CDH_PrimitiveTest.txt [P-384] COUNT = 0",
+   "karsi_acik": "04a7c76b970c3b5fe8b05d2838ae04ab47697b9eaf52e764592efda27fe7513272734466b400091adbf2d68c58e0c50066ac68f19f2e1cb879aed43a9969b91a0839c4c38a49749b661efedf243451915ed0905a32b060992b468c64766fc8437a",
+   "ozel": "3cc3122a68f0d95027ad38c067916ba0eb8c38894d22e1b15618b6818a661774ad463b205da88cf699ab4d43c9cf98a1",
+   "kendi_acik": "049803807f2f6d2fd966cdd0290bd410c0190352fbec7ff6247de1302df86f25d34fe4a97bef60cff548355c015dbb3e5fba26ca69ec2f5b5d9dad20cc9da711383a9dbe34ea3fa5a2af75b46502629ad54dd8b7d73a8abb06a3a3be47d650cc99",
+   "ortak": "5f9d29dc5e31a163060356213669c8ce132e22f57c9a04f40ba7fcead493b457e5621e766c40a2e3d4d6a04b25e533f1"
+  },
+  {
+   "kaynak": "NIST CAVP KAS ECC CDH Primitive, KAS_ECC_CDH_PrimitiveTest.txt [P-384] COUNT = 1",
+   "karsi_acik": "0430f43fcf2b6b00de53f624f1543090681839717d53c7c955d1d69efaf0349b7363acb447240101cbb3af6641ce4b88e025e46c0c54f0162a77efcc27b6ea792002ae2ba82714299c860857a68153ab62e525ec0530d81b5aa15897981e858757",
+   "ozel": "92860c21bde06165f8e900c687f8ef0a05d14f290b3f07d8b3a8cc6404366e5d5119cd6d03fb12dc58e89f13df9cd783",
+   "kendi_acik": "04ea4018f5a307c379180bf6a62fd2ceceebeeb7d4df063a66fb838aa35243419791f7e2c9d4803c9319aa0eb03c416b6668835a91484f05ef028284df6436fb88ffebabcdd69ab0133e6735a1bcfb37203d10d340a8328a7b68770ca75878a1a6",
+   "ortak": "a23742a2c267d7425fda94b93f93bbcc24791ac51cd8fd501a238d40812f4cbfc59aac9520d758cf789c76300c69d2ff"
+  },
+  {
+   "kaynak": "NIST CAVP KAS ECC CDH Primitive, KAS_ECC_CDH_PrimitiveTest.txt [P-384] COUNT = 2",
+   "karsi_acik": "041aefbfa2c6c8c855a1a216774550b79a24cda37607bb1f7cc906650ee4b3816d68f6a9c75da6e4242cebfb6652f65180419d28b723ebadb7658fcebb9ad9b7adea674f1da3dc6b6397b55da0f61a3eddacb4acdb14441cb214b04a0844c02fa3",
+   "ozel": "12cf6a223a72352543830f3f18530d5cb37f26880a0b294482c8a8ef8afad09aa78b7dc2f2789a78c66af5d1cc553853",
+   "kendi_acik": "04fcfcea085e8cf74d0dced1620ba8423694f903a219bbf901b0b59d6ac81baad316a242ba32bde85cb248119b852fab66972e3c68c7ab402c5836f2a16ed451a33120a7750a6039f3ff15388ee622b7065f7122bf6d51aefbc29b37b03404581b",
+   "ortak": "3d2e640f350805eed1ff43b40a72b2abed0a518bcebe8f2d15b111b6773223da3c3489121db173d414b5bd5ad7153435"
+  },
+  {
+   "kaynak": "NIST CAVP KAS ECC CDH Primitive, KAS_ECC_CDH_PrimitiveTest.txt [P-384] COUNT = 3",
+   "karsi_acik": "048bc089326ec55b9cf59b34f0eb754d93596ca290fcb3444c83d4de3a5607037ec397683f8cef07eab2fe357eae36c449d9d16ce8ac85b3f1e94568521aae534e67139e310ec72693526aa2e927b5b322c95a1a033c229cb6770c957cd3148dd7",
+   "ozel": "8dd48063a3a058c334b5cc7a4ce07d02e5ee6d8f1f3c51a1600962cbab462690ae3cd974fb39e40b0e843daa0fd32de1",
+   "kendi_acik": "04e38c9846248123c3421861ea4d32669a7b5c3c08376ad28104399494c84ff5efa3894adb2c6cbe8c3c913ef2eec5bd3c9fa84024a1028796df84021f7b6c9d02f0f4bd1a612a03cbf75a0beea43fef8ae84b48c60172aadf09c1ad016d0bf3ce",
+   "ortak": "6a42cfc392aba0bfd3d17b7ccf062b91fc09bbf3417612d02a90bdde62ae40c54bb2e56e167d6b70db670097eb8db854"
+  },
+  {
+   "kaynak": "NIST CAVP KAS ECC CDH Primitive, KAS_ECC_CDH_PrimitiveTest.txt [P-384] COUNT = 4",
+   "karsi_acik": "04eb952e2d9ac0c20c6cc48fb225c2ad154f53c8750b003fd3b4ed8ed1dc0defac61bcdde02a2bcfee7067d75d342ed2b0f1828205baece82d1b267d0d7ff2f9c9e15b69a72df47058a97f3891005d1fb38858f5603de840e591dfa4f6e7d489e1",
+   "ozel": "84ece6cc3429309bd5b23e959793ed2b111ec5cb43b6c18085fcaea9efa0685d98a6262ee0d330ee250bc8a67d0e733f",
+   "kendi_acik": "043222063a2997b302ee60ee1961108ff4c7acf1c0ef1d5fb0d164b84bce71c431705cb9aea9a45f5d73806655a058bee3e61fa9e7fbe7cd43abf99596a3d3a039e99fa9dc93b0bdd9cad81966d17eeaf557068afa7c78466bb5b22032d1100fa6",
+   "ortak": "ce7ba454d4412729a32bb833a2d1fd2ae612d4667c3a900e069214818613447df8c611de66da200db7c375cf913e4405"
+  }
+ ],
+ "ecdh_p384_wycheproof": [
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 1",
+   "aciklama": "normal case",
+   "bayraklar": [
+    "Normal"
+   ],
+   "karsi_acik": "04790a6e059ef9a5940163183d4a7809135d29791643fc43a2f17ee8bf677ab84f791b64a6be15969ffa012dd9185d8796d9b954baa8a75e82df711b3b56eadff6b0f668c3b26b4b1aeb308a1fcc1c680d329a6705025f1c98a0b5e5bfcb163caa",
+   "ozel": "766e61425b2da9f846c09fc3564b93a6f8603b7392c785165bf20da948c49fd1fb1dee4edd64356b9f21c588b75dfd81",
+   "ortak": "6461defb95d996b24296f5a1832b34db05ed031114fbe7d98d098f93859866e4de1e229da71fef0c77fe49b249190135",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 3",
+   "aciklama": "shared secret has x-coordinate that satisfies x**2 = 0",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "04490e96d17f4c6ceccd45def408cea33e9704a5f1b01a3de2eaaa3409fd160d78d395d6b3b003d71fd1f590fad95bf1c9d8665efc2070d059aa847125c2f707435955535c7c5df6d6c079ec806dce6b6849d337140db7ca50616f9456de1323c4",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 4",
+   "aciklama": "shared secret has x-coordinate that satisfies x**2 = 4",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "040161328909675213e32098d35a6b8308a8d500cca39dcee5e804e73bdb8deaf06fe417291fd9793b231ef5fe86945444a97a01f3ae3a8310c4af49b592cb291ef70ee5bc7f5534d3c23dc9eefde2304842c7737ae937ccf9bd215c28103e9fe2",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 5",
+   "aciklama": "shared secret has x-coordinate that satisfies x**2 = 9",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "04af4ae964e3bcbd923accda5da3175d411fd62d17dd3c3a1c410bef1730985a6265d90e950ac0fc50743b1ed771906ff33b68cf4d3d83a885a87097fdd329ce83b189f98cec5be44c31d1a3a2bba10f471963232b8ba7610fa8c72179050eb86d",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 6",
+   "aciklama": "shared secret has x-coordinate p-1",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "04d69850ccbacc4736ea200ff2f8488f26247945a2ab48dd3708f494b293d8cba83417f48974881c7fb03854089bbf66cc1c773ec03cb8cd5f007ec3b03bdd05a409b352103f0decf25b41673ab8ca3d04334babee01219f15701f2bca22d40b37",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 7",
+   "aciklama": "shared secret has x-coordinate p-3",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "0455c8e69b6415a85d7355973d5151de82232e4e7cb4f7fcbe519df43e279448d3e6662a94655a826d27645bb4400d3b0c9e841c419500f15232e31ee2883031af0d2a233188f82d2581a01417c74f5ca67bc09a1252c231743b559ed20ad9739d",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffc",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 8",
+   "aciklama": "shared secret has x-coordinate 2**16 + 0",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "046039917aef03e2cc8ee437362882fff8fc4e1bd26a976950b8f49ee805ead13064346e3dedae226f878638010765b8f3024cece86e410dcede120def625150d2942bca8991d1d1db946ef1def4092dfa6f68a880da0e05148bc95fd1cb24f90b",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 9",
+   "aciklama": "shared secret has x-coordinate 2**32 + 0",
+   "bayraklar": [
+    "EdgeCaseSharedSecret"
+   ],
+   "karsi_acik": "047fc9bdac2a6f32ad687bb68c23cce13338b95b94dd8146748d064a989cd4aa4b8b0507a42b7e7b0b63fcdc39612b680782a0b74052fc521a11de6828717bd0a889f49e7f0393863bae6eac2979b5affa9fcc823039f6b31ed9e8271d8ecda7ef",
+   "ozel": "a2b6442a37f8a3759d2cb91df5eca75b14f5a6766da8035cc1943b15a8e4ebb6025f373be334080f22ab821a3535a6a7",
+   "ortak": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 773",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 774",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 775",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000fffffffe",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 776",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 777",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 778",
+   "aciklama": "point is not on curve",
+   "bayraklar": [
+    "InvalidCurveAttack"
+   ],
+   "karsi_acik": "04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 2",
+   "aciklama": "compressed public key",
+   "bayraklar": [
+    "CompressedPublic",
+    "CompressedPoint"
+   ],
+   "karsi_acik": "02790a6e059ef9a5940163183d4a7809135d29791643fc43a2f17ee8bf677ab84f791b64a6be15969ffa012dd9185d8796",
+   "ozel": "766e61425b2da9f846c09fc3564b93a6f8603b7392c785165bf20da948c49fd1fb1dee4edd64356b9f21c588b75dfd81",
+   "ortak": "6461defb95d996b24296f5a1832b34db05ed031114fbe7d98d098f93859866e4de1e229da71fef0c77fe49b249190135",
+   "beklenen": "red",
+   "not": "Wycheproof sonucu 'acceptable'; Opus v2 yalnız sıkıştırılmamış (97 bayt) nokta kabul eder -> red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 789",
+   "aciklama": "",
+   "bayraklar": [
+    "InvalidEncoding"
+   ],
+   "karsi_acik": "",
+   "ozel": "c6cafb74e2a50c82c7a63d13294bfea13d0bc504ba2b08a392c9081bf3815d9e44d969ed7f05ffd1d8594355053c6147",
+   "ortak": "",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "Wycheproof ecdh_secp384r1_ecpoint_test.json tcId 790",
+   "aciklama": "invalid public key",
+   "bayraklar": [
+    "InvalidCompressedPublic",
+    "CompressedPoint"
+   ],
+   "karsi_acik": "024424530ea70bace90601f8d5869e4179a6cd689b6a18fdfec50cecf17cb836d24820211ada67815b42c2c2606303f69e",
+   "ozel": "2b9e57572da6cf4fb58cb94eab8df19383a136f219f2a515776a8bf48e1538dd1d811946c16d9f0184c9ce5cdf1dac51",
+   "ortak": "",
+   "beklenen": "red"
+  }
+ ],
+ "hkdf_sha384": [
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 1",
+   "ikm": "24aeff2645e3e0f5494a9a102778c43a",
+   "salt": "",
+   "info": "",
+   "uzunluk": 20,
+   "okm": "4b7045423d9156424b0b85d95a7d602fba3924b1"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 2",
+   "ikm": "a23632e18ec76b59b1c87008da3f8a7e",
+   "salt": "",
+   "info": "",
+   "uzunluk": 42,
+   "okm": "46cddd93b528a7b2df07a3d21e809d8980e1bf8faebfa48199779626ddbe925781ce9fc8de6b27eaeec7"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 3",
+   "ikm": "a4748031a14d3e6aafe42aa20c568f5f",
+   "salt": "",
+   "info": "",
+   "uzunluk": 64,
+   "okm": "61c0d2797276f1b789397e5a4be75c961a77bdbad4cca2bd9a4160cb85fafb1b32f95d610c58766f29769d0c68b0bcfb15916d49b72e52ad2f3e7315618175d3"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 4",
+   "ikm": "06eb26f8ccf28580c8f28d5b4dc47a49",
+   "salt": "",
+   "info": "d5f081e81e8cf9ded199f3ae43c80a2dfe3d9cf2",
+   "uzunluk": 20,
+   "okm": "ac2b3c7b3a3538d5a471a03849208437e0c2201a"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 10",
+   "ikm": "c360e16084cfd13cb44b0dc02d8665de",
+   "salt": "685ac7df93701d6c78babd847861bb3c",
+   "info": "e0ddfaaaa7afb53f59a007a205c7149b5b5a72be",
+   "uzunluk": 20,
+   "okm": "00aa140387a3d43aae915c35b306533179019bab"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 11",
+   "ikm": "0cbd136d66d15a4ffefde1303b430821",
+   "salt": "2614d80275b08a1cf90bae0eb607d4d5",
+   "info": "ee991de21aeb6baa6a5f683dbb755e6f80db1c1d",
+   "uzunluk": 42,
+   "okm": "e618b91d9f3d10c007958d025841a3347947eb41b23ec35a3d7927aad74f293c50405a56911d8158e74f"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 12",
+   "ikm": "7a00817689a3d79001825a864c69c120",
+   "salt": "08bc01c053a6406c7c4a667c9b9b3894",
+   "info": "967ccd75395be6e96a67759f070487c9e2107791",
+   "uzunluk": 64,
+   "okm": "bd02e16b6024f2c3b752d1c1d3047583697731915fbbb34418f479b0c9bf84a86bd8e715eca198da8f9b39b25a1229c311853f862340cdefe46ddf41dcf256d9"
+  },
+  {
+   "kaynak": "Wycheproof hkdf_sha384_test.json tcId 16",
+   "ikm": "ef7c6fecad5a8674b65b78c1d696d9a0",
+   "salt": "ee9d00f7d448d4b3a206bd7e7fb8a9a6564ca80c9e0eb6ef61a4933c157c",
+   "info": "35054b8177e4ee42e4e51bf60e91c3f56dcbaa12",
+   "uzunluk": 20,
+   "okm": "41b7b9068d38cdb3f9add3b688804e1ab9722298"
+  }
+ ],
+ "aes256_gcm": [
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 128] [Taglen = 128] Count = 0",
+   "anahtar": "92e11dcdaa866f5ce790fd24501f92509aacf4cb8b1339d50c9c1240935dd08b",
+   "nonce": "ac93a1a6145299bde902f21a",
+   "aad": "1e0889016f67601c8ebea4943bc23ad6",
+   "duz": "2d71bcfa914e4ac045b2aa60955fad24",
+   "sifreli": "8995ae2e6df3dbf96fac7b7137bae67f",
+   "etiket": "eca5aa77d51d4a0a14d9c51e1da474ab",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 128] [Taglen = 128] Count = 1",
+   "anahtar": "7da3bccaffb3464178ca7c722379836db50ce0bfb47640b9572163865332e486",
+   "nonce": "c04fd2e701c3dc62b68738b3",
+   "aad": "fec0311013202e4ffdc4204926ae0ddf",
+   "duz": "fd671cab1ee21f0df6bb610bf94f0e69",
+   "sifreli": "6be61b17b7f7d494a7cdf270562f37ba",
+   "etiket": "5e702a38323fe1160b780d17adad3e96",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 0] [AADlen = 128] [Taglen = 128] Count = 0",
+   "anahtar": "78dc4e0aaf52d935c3c01eea57428f00ca1fd475f5da86a49c8dd73d68c8e223",
+   "nonce": "d79cf22d504cc793c3fb6c8a",
+   "aad": "b96baa8c1c75a671bfb2d08d06be5f36",
+   "duz": "",
+   "sifreli": "",
+   "etiket": "3e5d486aa2e30b22e040b85723a06e76",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 0] [AADlen = 128] [Taglen = 128] Count = 1",
+   "anahtar": "4457ff33683cca6ca493878bdc00373893a9763412eef8cddb54f91318e0da88",
+   "nonce": "699d1f29d7b8c55300bb1fd2",
+   "aad": "6749daeea367d0e9809e2dc2f309e6e3",
+   "duz": "",
+   "sifreli": "",
+   "etiket": "d60c74d2517fde4a74e0cd4709ed43a9",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 408] [AADlen = 720] [Taglen = 128] Count = 0",
+   "anahtar": "148579a3cbca86d5520d66c0ec71ca5f7e41ba78e56dc6eebd566fed547fe691",
+   "nonce": "b08a5ea1927499c6ecbfd4e0",
+   "aad": "e4f963f015ffbb99ee3349bbaf7e8e8e6c2a71c230a48f9d59860a29091d2747e01a5ca572347e247d25f56ba7ae8e05cde2be3c97931292c02370208ecd097ef692687fecf2f419d3200162a6480a57dad408a0dfeb492e2c5d",
+   "duz": "9d0b15fdf1bd595f91f8b3abc0f7dec927dfd4799935a1795d9ce00c9b879434420fe42c275a7cd7b39d638fb81ca52b49dc41",
+   "sifreli": "2097e372950a5e9383c675e89eea1c314f999159f5611344b298cda45e62843716f215f82ee663919c64002a5c198d7878fd3f",
+   "etiket": "adbecdb0d5c2224d804d2886ff9a5760",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 408] [AADlen = 720] [Taglen = 128] Count = 1",
+   "anahtar": "e49af19182faef0ebeeba9f2d3be044e77b1212358366e4ef59e008aebcd9788",
+   "nonce": "e7f37d79a6a487a5a703edbb",
+   "aad": "19a9a1cfc647346781bef51ed9070d05f99a0e0192a223c5cd2522dbdf97d9739dd39fb178ade3339e68774b058aa03e9a20a9a205bc05f32381df4d63396ef691fefd5a71b49a2ad82d5ea428778ca47ee1398792762413cff4",
+   "duz": "461cd0caf7427a3d44408d825ed719237272ecd503b9094d1f62c97d63ed83a0b50bdc804ffdd7991da7a5b6dcf48d4bcd2cbc",
+   "sifreli": "32ca3588e3e56eb4c8301b009d8b84b8a900b2b88ca3c21944205e9dd7311757b51394ae90d8bb3807b471677614f4198af909",
+   "etiket": "3e403d035c71d88f1be1a256c89ba6ad",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 0] [Taglen = 128] Count = 0",
+   "anahtar": "31bdadd96698c204aa9ce1448ea94ae1fb4a9a0b3c9d773b51bb1822666b8f22",
+   "nonce": "0d18e06c7c725ac9e362e1ce",
+   "aad": "",
+   "duz": "2db5168e932556f8089a0622981d017d",
+   "sifreli": "fa4362189661d163fcd6a56d8bf0405a",
+   "etiket": "d636ac1bbedd5cc3ee727dc2ab4a9489",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmEncryptExtIV256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 0] [Taglen = 128] Count = 1",
+   "anahtar": "460fc864972261c2560e1eb88761ff1c992b982497bd2ac36c04071cbb8e5d99",
+   "nonce": "8a4a16b9e210eb68bcb6f58d",
+   "aad": "",
+   "duz": "99e4e926ffe927f691893fb79a96b067",
+   "sifreli": "133fc15751621b5f325c7ff71ce08324",
+   "etiket": "ec4e87e0cf74a13618d0b68636ba9fa7",
+   "beklenen": "gecerli"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmDecrypt256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 128] [Taglen = 128] Count = 2",
+   "anahtar": "9a0343f850a6427120f764789ffec6d237447b898fbf51d2182f065d3861497d",
+   "nonce": "3deef6f453dd70d92143adcd",
+   "aad": "dbb8226a624520863db6897017b2a4f8",
+   "duz": "",
+   "sifreli": "e93165935ac18e3a2845d15fe31a9286",
+   "etiket": "f5fc50d18766bc3d9e16dd136d45816b",
+   "beklenen": "red"
+  },
+  {
+   "kaynak": "NIST CAVP GCM gcmDecrypt256.rsp [IVlen = 96] [PTlen = 128] [AADlen = 128] [Taglen = 128] Count = 3",
+   "anahtar": "562a865ddc042577284b34b6cd267aa3e9adedf6b8a9e2490d5519eaea3daccc",
+   "nonce": "f20e5db286f3ee11835a5103",
+   "aad": "c638e57814cd44f8af9730208f5464d5",
+   "duz": "7e59320cc09d1ccfb49f7c90e81326dc",
+   "sifreli": "ae62b52018c253be2463ff235cd3ff1d",
+   "etiket": "6e481954d30c503ce6d448fda4116578",
+   "beklenen": "gecerli"
+  }
+ ],
+ "hibrit_eslestirme": {
+  "kaynak": "Opus (kendi hesaplamamız, 2026-12-07): sabit gizliler; EC kısmı saf Python ile ayrıca doğrulandı. Bileşenler (HKDF-SHA384, P-384 ECDH, AES-256-GCM) yukarıdaki resmi vektörlerle sınanır.",
+  "kod": "ABCD-EFGH-JKLM-NPQR-STUV",
+  "kod_normal": "ABCDEFGHJKLMNPQRSTUV",
+  "kod_anahtari": "35f8cb93b6c1249450f733e74ccf68b88d1254a8d8a107e2c07b73d311381b6a4f2ad8f9a8f09dc0bc692226800f1f2b",
+  "takim": "p384+modp3072",
+  "cihaz_adi": "Pixel 8 · Ayşe",
+  "telefon_ec_ozel": "bdca252fa9fd8761daf53b2e12feb29fc611b637bfa8a52144108ebeef8ca2cecafcc4a0f43d12185faafc8f2273aee0",
+  "pc_ec_ozel": "c546cf398a8e36ed7731a25fd2970010fee3c41a2340862359b3beece570023914bdb0acfaf9c6a163e6aad429c07f1d",
+  "telefon_dh_ozel": "2e8c20fd1a3d2f5cf2282fbd0d58ccb2ce749c223974e3bdc820208b58e9845ca021f15c97d56033b68a70e6f33bb95f68fe1a7cbbb19de26cba6df7cc8c84f9",
+  "pc_dh_ozel": "e4ef85fc99322498bba0a6cd585ee6c76cadd50712ae58e32e914900bf548ba891f4b65ed0ccd3c736a895102d1df17cdcbcbaa2a012004159868084aa6c2e00",
+  "A_ec": "0435a06faa8aee9bee183a2773d0dc7445f36c91b23b47eb973454e9b61452aac91cc37c14f3f40472a814f4e7ebc9a348c6d6ec4a50667ce51cf51c7d884d9ea14a4162e56d687db4be83b197b2f711fb02b95e7e1a2a1bc84d614b32a425618b",
+  "B_ec": "046ddacda3837e0dca42babdcd09f536d006468d23a4ce621aae7fd6a46f19450b371260bf1ea7fdc37d4851d72891cf9aea0efddb50a2d73f630ec7c88e889e551be34b6c0c6eb93a8869a98c30fc2c2ffe1c58faf5c1efc44c3bcbe1f3124c55",
+  "A_dh": "e453c7acc1164a93bcc082680a4a62f0579a571f9b6b03510c35cbadcd0eb1d67f9d99e489cb207c71be05697ca085d859f3f9951df95eb04c41bd43dce2e3243fd935155420ef41de836d9911e4cbd113433cfb0724389285db0f21fee2611c7d8703cca3609f01ce105aef5f202f8073f4f13ddbee0df7ab752bfd3b33cc8476724ea08a5943e6c2082261d2c61dd83322d4590facd609bd4c9df3884cba588d1d9a9a17ef1f3ebe65b9a330a7df0b978e8737f99d231f864fbbce5c90e1c5a75290f4e68cddc0f066c2b07f47b5d9110b942fa94a32e8f442cec0865169fe4a60db254d1a96c9656dd056027520efee033ddbf22dfc62678c8b1b8cde347e5822865568ec0f95b39dfa04af3cb4b04531afe7775671fbdc31d25e0c6ba587c64bcf7f96e742f4f430e7f9cdb080eb87867458a888fb7cde9d1255c22733dd8e4d3f3b0ab98a86d675d9acd5c0f614d7b4227b5909891808664fce833a5291a445fb097f844ac529b2f772e1f11fadbe1cc5dbf8b92894e6bbd12772a17636",
+  "B_dh": "6875652a1d0a85af26d4a0b960826cd9d133475bc9f9851d65b3b7aa8d7d6fe40d9188452a710b0a35a75ef0560edaf3fabd56f5287b6ada9eeb0d5d4baafd39d5f83b6ce6aa15478fc20386ff08fd5e3bbe86c5afe1c9d55312c6d8030496883276bb4fa2eedfeae90934f699e369423e40b71b036b5c5b82bdf4fd3b15863a7776cd98fb1f50dfbacb751d921dd2861b37c0a5764781b4cb82ba95872f83a910ff598f7c5f51ba4ca65bb7507336df11b251846d02c2bc0d4a3836312fe46dd8aa20e2b658fa89c05476383743a77076f8d33b1b781b79fe978ae161fd49a98f2b9a2a693e41eaaae399f9a0664566f73f0ff9fc70c8f0974c2b070a4a9ab313d3d92cc1196416f7f6bbd218651892fabf1fc78ca301c7db0bc1e8b3c9c2c2e94c120fb2f3c762a554c3b74977bfe75087d6055927a68a30b0fb3d92432f67842301c27ba7ed0d9d2ee3cfa4509ad7c1503f3cda0ff8e1991463d54d2092b3bf3814c21277d76852fa080c43d31878a14aaa4e862aa49c7f3af149867da19f",
+  "ss_ec": "1f7872e4555d3744a357c8c258469ce1efccd126fd93a8eb1c2ff49e8b46c8df7a7b610c61ee98dcdd4532fa114e42dc",
+  "ss_dh": "cee8c908e4bc73658abadcaec965050161bc33d2bc864b12fd15a9803f9cc3335dd3bc6494cf0d41ba59391d21111f46bbadfe20f0ca328c162b9790596cdba3ee8a6e2db590d86a7b622b3d4cb0eefdc0139251ae6ff61ea7ae56959dc5f9b4553cdc2de085719737fee286b905976dbc1ec290b42e248a1e63cb4df00f6036dbcec803d3a3cbb3e4bcdd251edaca096d49f61241b940cda6447429b8bd1a71f9e9cd5cd692c714dbfde4a854a14fc04fe848eef6ca22e23966ba2f1705d54f37325be00ebc3f9a4e025dd483e3c0f363ea6f756725bfea3ddd3076703d3e57ea04d24f3261870871ea4b916e2ebeba92de8027ca0a3866e4a62cc912e9dbe33faf8b3a501c28df54d7a3db0ee2f1286446b8a5db2529238359999b1591743862a4654276f44cbb67bbaf8ca9efa7a4b32078efb7b78b6ea3636714cba423d31fd5e87c9de0fa36f2310b03a37439abcab6c06a95afb39cf651f0df797fd0f6cf339b3a933d18ec3d83d704bc29a23f40d8c42b376909ae4389f6d176698c34",
+  "T": "1d09438a9fb9f9611ddad758da19fa6444d9765e73fec8005c5eeac386034a7c52e16ea65dac0c5b1d62927240422cb8",
+  "PRK": "3c802148ed34f1390c0fcf33f65542f01fb2eea311387fe9058261b1e5a4f374f0d0e9477d4e7ef1ba2d571965d729b2",
+  "K_kok": "a08ee433588d9b57b808473192ec33be2660ea648d026e7ec6b7d17ea2ecffe900291a10bcf66ef788cba4ab7a941e05",
+  "dogrulama_kodu": "883518",
+  "K_t2p": "8a4c458632a25848e76e9a1cef6127bd77943b4957ae88e6cc95bc2a999652b0",
+  "K_p2t": "fa5b8b8ea353ed9971fcd4a23762f543dec61d6595e523ecfa24755f53dbca5f",
+  "eslestirme_istegi": {
+   "metot": "POST",
+   "yol": "/v2/eslestir",
+   "zaman": "1800000000",
+   "nonce": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "govde_utf8": "{\"surum\":2,\"takim\":\"p384+modp3072\",\"cihaz_adi\":\"Pixel 8 · Ayşe\",\"A_ec\":\"0435a06faa8aee9bee183a2773d0dc7445f36c91b23b47eb973454e9b61452aac91cc37c14f3f40472a814f4e7ebc9a348c6d6ec4a50667ce51cf51c7d884d9ea14a4162e56d687db4be83b197b2f711fb02b95e7e1a2a1bc84d614b32a425618b\",\"A_dh\":\"e453c7acc1164a93bcc082680a4a62f0579a571f9b6b03510c35cbadcd0eb1d67f9d99e489cb207c71be05697ca085d859f3f9951df95eb04c41bd43dce2e3243fd935155420ef41de836d9911e4cbd113433cfb0724389285db0f21fee2611c7d8703cca3609f01ce105aef5f202f8073f4f13ddbee0df7ab752bfd3b33cc8476724ea08a5943e6c2082261d2c61dd83322d4590facd609bd4c9df3884cba588d1d9a9a17ef1f3ebe65b9a330a7df0b978e8737f99d231f864fbbce5c90e1c5a75290f4e68cddc0f066c2b07f47b5d9110b942fa94a32e8f442cec0865169fe4a60db254d1a96c9656dd056027520efee033ddbf22dfc62678c8b1b8cde347e5822865568ec0f95b39dfa04af3cb4b04531afe7775671fbdc31d25e0c6ba587c64bcf7f96e742f4f430e7f9cdb080eb87867458a888fb7cde9d1255c22733dd8e4d3f3b0ab98a86d675d9acd5c0f614d7b4227b5909891808664fce833a5291a445fb097f844ac529b2f772e1f11fadbe1cc5dbf8b92894e6bbd12772a17636\"}",
+   "aad": "000000076f7075732d76320000000d703338342b6d6f64703330373200000005697374656b00000004504f53540000000c2f76322f65736c65737469720000000a31383030303030303030000000206364636463646364636463646364636463646364636463646364636463646364",
+   "imza": "db6ec4f7b65e0bf6602a57ae9bad4f5d232489dca1207ec81c99e049a0345057b5300614d8d67608b655431048d7b5be"
+  },
+  "istek_muhru": {
+   "metot": "POST",
+   "yol": "/v2/oturumlar",
+   "zaman": "1800000000",
+   "nonce": "abababababababababababababababab",
+   "gcm_nonce": "000102030405060708090a0b",
+   "duz_utf8": "{\"oturumlar\":[]}",
+   "aad": "000000076f7075732d76320000000d703338342b6d6f64703330373200000005697374656b00000004504f53540000000d2f76322f6f747572756d6c61720000000a31383030303030303030000000206162616261626162616261626162616261626162616261626162616261626162",
+   "govde": "000102030405060708090a0b82e52dc0f96c746691b7545450c87a202655b27c9d96251605d7305a410ea997"
+  },
+  "cevap_muhru": {
+   "metot": "POST",
+   "yol": "/v2/oturumlar",
+   "durum": 200,
+   "zaman": "1800000001",
+   "istek_nonce": "abababababababababababababababab",
+   "gcm_nonce": "0c0d0e0f1011121314151617",
+   "duz_utf8": "{\"alinan\":[],\"reddedilen\":[]}",
+   "aad": "000000076f7075732d76320000000d703338342b6d6f64703330373200000005636576617000000004504f53540000000d2f76322f6f747572756d6c6172000000033230300000000a31383030303030303031000000206162616261626162616261626162616261626162616261626162616261626162",
+   "govde": "0c0d0e0f1011121314151617f55ef1fa0b7bc6ec624d286562bf883e4e198346ff7791836e7fa6b3549caa0e4d675d246ebc1c813199a10263"
+  }
+ },
+ "ecdh_p384_wycheproof_not": "karsi_acik SEC1 kodlu; 'gecerli' olanlarda 'ozel' 48 bayta indirildi (Wycheproof bastaki 00 baytini tutar). Red olanlar CNG'ye verilmeden egri denetiminde reddedilmeli.",
+ "kesif_etiketi": {
+  "aciklama": "UDP kesif cevabi etiketi = ilk 32 hex(HMAC-SHA384(kod_anahtari, \"opus-v2 kesif\" || lp(ip) || lp(port))); lp = 4 bayt big-endian uzunluk + UTF-8, port ondalik metin.",
+  "kod": "ABCD-EFGH-JKLM-NPQR-STUV",
+  "ip": "192.168.1.20",
+  "port": 47815,
+  "etiket": "19268d1ae00bb7490d2020537b959e56"
+ },
+ "taahhut_eslestirme": {
+  "aciklama": "Iki adimli eslestirme (taahhut-acma; docs/sozlesme-esitleme.md). C = SHA-384(\"opus-v2-taahhut\" || takim || lp(cihaz_adi) || A_ec(97) || A_dh(384, big-endian) || r(32)). A_ec/A_dh/cihaz_adi hibrit_eslestirme ile ayni. Govdeler PC'nin ve telefonun urettigi bayt bayt ayni JSON (alan sirasi bu).",
+  "cihaz_adi": "Pixel 8 · Ayşe",
+  "A_ec": "0435a06faa8aee9bee183a2773d0dc7445f36c91b23b47eb973454e9b61452aac91cc37c14f3f40472a814f4e7ebc9a348c6d6ec4a50667ce51cf51c7d884d9ea14a4162e56d687db4be83b197b2f711fb02b95e7e1a2a1bc84d614b32a425618b",
+  "A_dh": "e453c7acc1164a93bcc082680a4a62f0579a571f9b6b03510c35cbadcd0eb1d67f9d99e489cb207c71be05697ca085d859f3f9951df95eb04c41bd43dce2e3243fd935155420ef41de836d9911e4cbd113433cfb0724389285db0f21fee2611c7d8703cca3609f01ce105aef5f202f8073f4f13ddbee0df7ab752bfd3b33cc8476724ea08a5943e6c2082261d2c61dd83322d4590facd609bd4c9df3884cba588d1d9a9a17ef1f3ebe65b9a330a7df0b978e8737f99d231f864fbbce5c90e1c5a75290f4e68cddc0f066c2b07f47b5d9110b942fa94a32e8f442cec0865169fe4a60db254d1a96c9656dd056027520efee033ddbf22dfc62678c8b1b8cde347e5822865568ec0f95b39dfa04af3cb4b04531afe7775671fbdc31d25e0c6ba587c64bcf7f96e742f4f430e7f9cdb080eb87867458a888fb7cde9d1255c22733dd8e4d3f3b0ab98a86d675d9acd5c0f614d7b4227b5909891808664fce833a5291a445fb097f844ac529b2f772e1f11fadbe1cc5dbf8b92894e6bbd12772a17636",
+  "r": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+  "C": "ba4718cca488fee04e84da8cc0a79ffdf70e791a8f01b47103b7e88051664d1f53f16516ce8e3209ce5c112379673b4a",
+  "taahhut_govdesi_utf8": "{\"surum\":2,\"takim\":\"p384+modp3072\",\"adim\":\"taahhut\",\"cihaz_adi\":\"Pixel 8 · Ayşe\",\"C\":\"ba4718cca488fee04e84da8cc0a79ffdf70e791a8f01b47103b7e88051664d1f53f16516ce8e3209ce5c112379673b4a\"}",
+  "acma_govdesi_utf8": "{\"surum\":2,\"takim\":\"p384+modp3072\",\"adim\":\"ac\",\"cihaz_adi\":\"Pixel 8 · Ayşe\",\"A_ec\":\"0435a06faa8aee9bee183a2773d0dc7445f36c91b23b47eb973454e9b61452aac91cc37c14f3f40472a814f4e7ebc9a348c6d6ec4a50667ce51cf51c7d884d9ea14a4162e56d687db4be83b197b2f711fb02b95e7e1a2a1bc84d614b32a425618b\",\"A_dh\":\"e453c7acc1164a93bcc082680a4a62f0579a571f9b6b03510c35cbadcd0eb1d67f9d99e489cb207c71be05697ca085d859f3f9951df95eb04c41bd43dce2e3243fd935155420ef41de836d9911e4cbd113433cfb0724389285db0f21fee2611c7d8703cca3609f01ce105aef5f202f8073f4f13ddbee0df7ab752bfd3b33cc8476724ea08a5943e6c2082261d2c61dd83322d4590facd609bd4c9df3884cba588d1d9a9a17ef1f3ebe65b9a330a7df0b978e8737f99d231f864fbbce5c90e1c5a75290f4e68cddc0f066c2b07f47b5d9110b942fa94a32e8f442cec0865169fe4a60db254d1a96c9656dd056027520efee033ddbf22dfc62678c8b1b8cde347e5822865568ec0f95b39dfa04af3cb4b04531afe7775671fbdc31d25e0c6ba587c64bcf7f96e742f4f430e7f9cdb080eb87867458a888fb7cde9d1255c22733dd8e4d3f3b0ab98a86d675d9acd5c0f614d7b4227b5909891808664fce833a5291a445fb097f844ac529b2f772e1f11fadbe1cc5dbf8b92894e6bbd12772a17636\",\"r\":\"404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f\"}"
+ },
+ "adres_bagli_cevap": {
+  "aciklama": "Istek X-Opus-Adres: 1 tasidiginda cevap AAD'si = normal cevap AAD'si || lp(\"ip:port\") (PC'nin dinledigi adres). Anahtar: hibrit_eslestirme K_p2t.",
+  "metot": "GET",
+  "yol": "/v2/durum",
+  "durum": 200,
+  "zaman": "1800000002",
+  "istek_nonce": "efefefefefefefefefefefefefefefef",
+  "adres": "192.168.1.20:47815",
+  "gcm_nonce": "18191a1b1c1d1e1f20212223",
+  "duz_utf8": "{\"pc_adi\":\"EV-PC\"}",
+  "aad": "000000076f7075732d76320000000d703338342b6d6f64703330373200000005636576617000000003474554000000092f76322f647572756d000000033230300000000a31383030303030303032000000206566656665666566656665666566656665666566656665666566656665666566000000123139322e3136382e312e32303a3437383135",
+  "govde": "18191a1b1c1d1e1f20212223b524e4fcb2120edf60479a6a42362f4a82245a89c21f0b316d8515e6b5934f96da35"
+ },
+ "esli_kesif": {
+  "aciklama": "Eslesmis telefonun UDP yeniden kesfi (tur 3 B8). K_kesif = HKDF-Expand-SHA384(K_kok, \"opus-v2 kesif-esli\", 32); istek = \"OPUS?v2 <zaman> <nonce> <istek_etiketi>\", istek_etiketi = ilk 32 hex(HMAC-SHA384(K_kesif, \"opus-v2 kesif-istek\" || lp(zaman ondalik) || lp(nonce))); cevap = \"OPUS!v2 <port> <cevap_etiketi>\", cevap_etiketi = ilk 32 hex(HMAC-SHA384(K_kesif, \"opus-v2 kesif-cevap\" || lp(nonce) || lp(ip) || lp(port ondalik))). K_kok: hibrit_eslestirme.",
+  "zaman": 1800000000,
+  "nonce": "0123456789abcdef0123456789abcdef",
+  "ip": "192.168.1.20",
+  "port": 47816,
+  "K_kesif": "54dd27b870511fa24582d8502b529bb29564c4b39f558019f93e3a1fba285959",
+  "istek": "OPUS?v2 1800000000 0123456789abcdef0123456789abcdef 7aae129adbf622bcc3c7c09ffd54de23",
+  "cevap_etiketi": "270699a17759d35721a1d54b1bbe5f4c"
+ }
+}

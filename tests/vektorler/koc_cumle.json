@@ -1,0 +1,604 @@
+{
+ "cumleler": {
+  "erken_birakti": [
+   "{dk} dakika eksik bıraktın. Bahane değil, süre konuşur. Geri dön.",
+   "Yarıda kalan ders, yapılmamış derstir. Masaya dön.",
+   "Bu kadar mı? Hedef ortada duruyor, sen kalktın.",
+   "Kalkmak kolaydı. Sınav günü kolay olmayacak. Devam et."
+  ],
+  "kisa_oturum": [
+   "Bu bir oturum değil, ısınmaydı. En az 25 dakika.",
+   "Beş dakikayla TYT çalışılmaz. Tekrar başla.",
+   "Oturup kalkmak çalışmak sayılmaz.",
+   "Kısa kestin. Telefonu bırak, 25 dakika ver."
+  ],
+  "geride": [
+   "Bugün {dk} dakika eksiksin. Saat geçiyor, sen yerindesin.",
+   "Hedef kendi kendine dolmaz. {dk} dakika daha.",
+   "Rakiplerin şu an çalışıyor. {dk} dakika açığın var.",
+   "{dk} dakika borç. Ertelemek borcu büyütür."
+  ],
+  "hedef_tamam": [
+   "Hedef tamam. Bu tempoyu yarın da istiyorum.",
+   "Bugünkü iş bitti. Yarın aynısı, eksiksiz.",
+   "Tamam. Ama bir gün yetmez, seri lazım.",
+   "Hedefi doldurdun. Şimdi bunu alışkanlık yap."
+  ],
+  "ders_bitti": [
+   "{ders} bitti. Sıradakine geç, mola uzamasın.",
+   "Bu oturum tamam. Bir sonrakinde daha fazlası.",
+   "İyi iş. Kısa mola, sonra devam.",
+   "Bitti. Molanı al ama süresini aşma."
+  ]
+ },
+ "vakalar": [
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Bu kadar mı? Hedef ortada duruyor, sen kalktın."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Kalkmak kolaydı. Sınav günü kolay olmayacak. Devam et."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 22,
+   "ders": "Matematik",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 0,
+   "beklenen": "Kalkmak kolaydı. Sınav günü kolay olmayacak. Devam et."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 22,
+   "ders": "Matematik",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 2,
+   "beklenen": "Yarıda kalan ders, yapılmamış derstir. Masaya dön."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 27,
+   "ders": "Matematik",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 0,
+   "beklenen": "Kalkmak kolaydı. Sınav günü kolay olmayacak. Devam et."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 27,
+   "ders": "Matematik",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 3,
+   "beklenen": "Bu kadar mı? Hedef ortada duruyor, sen kalktın."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 32,
+   "ders": "Matematik",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 0,
+   "beklenen": "Yarıda kalan ders, yapılmamış derstir. Masaya dön."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 32,
+   "ders": "Matematik",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 4,
+   "beklenen": "Yarıda kalan ders, yapılmamış derstir. Masaya dön."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Oturup kalkmak çalışmak sayılmaz."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Kısa kestin. Telefonu bırak, 25 dakika ver."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 0,
+   "beklenen": "Kısa kestin. Telefonu bırak, 25 dakika ver."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 2,
+   "beklenen": "Beş dakikayla TYT çalışılmaz. Tekrar başla."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 0,
+   "beklenen": "Kısa kestin. Telefonu bırak, 25 dakika ver."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 3,
+   "beklenen": "Oturup kalkmak çalışmak sayılmaz."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 0,
+   "beklenen": "Beş dakikayla TYT çalışılmaz. Tekrar başla."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 4,
+   "beklenen": "Beş dakikayla TYT çalışılmaz. Tekrar başla."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Rakiplerin şu an çalışıyor. 95 dakika açığın var."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "95 dakika borç. Ertelemek borcu büyütür."
+  },
+  {
+   "durum": "geride",
+   "dk": 100,
+   "ders": "Kimya",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 0,
+   "beklenen": "100 dakika borç. Ertelemek borcu büyütür."
+  },
+  {
+   "durum": "geride",
+   "dk": 100,
+   "ders": "Kimya",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 2,
+   "beklenen": "Hedef kendi kendine dolmaz. 100 dakika daha."
+  },
+  {
+   "durum": "geride",
+   "dk": 105,
+   "ders": "Kimya",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 0,
+   "beklenen": "105 dakika borç. Ertelemek borcu büyütür."
+  },
+  {
+   "durum": "geride",
+   "dk": 105,
+   "ders": "Kimya",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 3,
+   "beklenen": "Rakiplerin şu an çalışıyor. 105 dakika açığın var."
+  },
+  {
+   "durum": "geride",
+   "dk": 110,
+   "ders": "Kimya",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 0,
+   "beklenen": "Hedef kendi kendine dolmaz. 110 dakika daha."
+  },
+  {
+   "durum": "geride",
+   "dk": 110,
+   "ders": "Kimya",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 4,
+   "beklenen": "Hedef kendi kendine dolmaz. 110 dakika daha."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Tamam. Ama bir gün yetmez, seri lazım."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Hedefi doldurdun. Şimdi bunu alışkanlık yap."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 0,
+   "beklenen": "Hedefi doldurdun. Şimdi bunu alışkanlık yap."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 2,
+   "beklenen": "Bugünkü iş bitti. Yarın aynısı, eksiksiz."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 0,
+   "beklenen": "Hedefi doldurdun. Şimdi bunu alışkanlık yap."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 3,
+   "beklenen": "Tamam. Ama bir gün yetmez, seri lazım."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 0,
+   "beklenen": "Bugünkü iş bitti. Yarın aynısı, eksiksiz."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 4,
+   "beklenen": "Bugünkü iş bitti. Yarın aynısı, eksiksiz."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "İyi iş. Kısa mola, sonra devam."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Bitti. Molanı al ama süresini aşma."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 0,
+   "beklenen": "Bitti. Molanı al ama süresini aşma."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739963,
+   "gunluk_sira": 2,
+   "beklenen": "Bu oturum tamam. Bir sonrakinde daha fazlası."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 0,
+   "beklenen": "Bitti. Molanı al ama süresini aşma."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 740151,
+   "gunluk_sira": 3,
+   "beklenen": "İyi iş. Kısa mola, sonra devam."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 0,
+   "beklenen": "Bu oturum tamam. Bir sonrakinde daha fazlası."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739617,
+   "gunluk_sira": 4,
+   "beklenen": "Bu oturum tamam. Bir sonrakinde daha fazlası."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Geometri {dk}",
+   "gun_sirasi": 739597,
+   "gunluk_sira": 0,
+   "beklenen": "Bu oturum tamam. Bir sonrakinde daha fazlası."
+  },
+  {
+   "durum": "geride",
+   "dk": 1440,
+   "ders": "",
+   "gun_sirasi": 739597,
+   "gunluk_sira": 7,
+   "beklenen": "Bugün 1440 dakika eksiksin. Saat geçiyor, sen yerindesin."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 2,
+   "beklenen": "17 dakika eksik bıraktın. Bahane değil, süre konuşur. Geri dön."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 3,
+   "beklenen": "Yarıda kalan ders, yapılmamış derstir. Masaya dön."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Bu kadar mı? Hedef ortada duruyor, sen kalktın."
+  },
+  {
+   "durum": "erken_birakti",
+   "dk": 17,
+   "ders": "Matematik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Kalkmak kolaydı. Sınav günü kolay olmayacak. Devam et."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 2,
+   "beklenen": "Bu bir oturum değil, ısınmaydı. En az 25 dakika."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 3,
+   "beklenen": "Beş dakikayla TYT çalışılmaz. Tekrar başla."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Oturup kalkmak çalışmak sayılmaz."
+  },
+  {
+   "durum": "kisa_oturum",
+   "dk": 0,
+   "ders": "Fizik",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Kısa kestin. Telefonu bırak, 25 dakika ver."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 2,
+   "beklenen": "Bugün 95 dakika eksiksin. Saat geçiyor, sen yerindesin."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 3,
+   "beklenen": "Hedef kendi kendine dolmaz. 95 dakika daha."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Rakiplerin şu an çalışıyor. 95 dakika açığın var."
+  },
+  {
+   "durum": "geride",
+   "dk": 95,
+   "ders": "Kimya",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "95 dakika borç. Ertelemek borcu büyütür."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 2,
+   "beklenen": "Hedef tamam. Bu tempoyu yarın da istiyorum."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 3,
+   "beklenen": "Bugünkü iş bitti. Yarın aynısı, eksiksiz."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "Tamam. Ama bir gün yetmez, seri lazım."
+  },
+  {
+   "durum": "hedef_tamam",
+   "dk": 0,
+   "ders": "Biyoloji",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Hedefi doldurdun. Şimdi bunu alışkanlık yap."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 2,
+   "beklenen": "Türkçe bitti. Sıradakine geç, mola uzamasın."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 3,
+   "beklenen": "Bu oturum tamam. Bir sonrakinde daha fazlası."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 0,
+   "beklenen": "İyi iş. Kısa mola, sonra devam."
+  },
+  {
+   "durum": "ders_bitti",
+   "dk": 0,
+   "ders": "Türkçe",
+   "gun_sirasi": 739962,
+   "gunluk_sira": 1,
+   "beklenen": "Bitti. Molanı al ama süresini aşma."
+  }
+ ],
+ "secim": [
+  {
+   "net_sn": 300,
+   "hedef_sn": 3000,
+   "gun_tamam": false,
+   "durum": "kisa_oturum",
+   "dk": 0
+  },
+  {
+   "net_sn": 599,
+   "hedef_sn": 0,
+   "gun_tamam": true,
+   "durum": "kisa_oturum",
+   "dk": 0
+  },
+  {
+   "net_sn": 600,
+   "hedef_sn": 3000,
+   "gun_tamam": false,
+   "durum": "erken_birakti",
+   "dk": 40
+  },
+  {
+   "net_sn": 2730,
+   "hedef_sn": 3000,
+   "gun_tamam": false,
+   "durum": "erken_birakti",
+   "dk": 5
+  },
+  {
+   "net_sn": 2999,
+   "hedef_sn": 3000,
+   "gun_tamam": true,
+   "durum": "erken_birakti",
+   "dk": 1
+  },
+  {
+   "net_sn": 3000,
+   "hedef_sn": 3000,
+   "gun_tamam": true,
+   "durum": "hedef_tamam",
+   "dk": 0
+  },
+  {
+   "net_sn": 3000,
+   "hedef_sn": 3000,
+   "gun_tamam": false,
+   "durum": "ders_bitti",
+   "dk": 0
+  },
+  {
+   "net_sn": 1800,
+   "hedef_sn": 0,
+   "gun_tamam": true,
+   "durum": "hedef_tamam",
+   "dk": 0
+  },
+  {
+   "net_sn": 1800,
+   "hedef_sn": 0,
+   "gun_tamam": false,
+   "durum": "ders_bitti",
+   "dk": 0
+  },
+  {
+   "net_sn": 7200,
+   "hedef_sn": 3600,
+   "gun_tamam": false,
+   "durum": "ders_bitti",
+   "dk": 0
+  }
+ ]
+}

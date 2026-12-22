@@ -1,0 +1,26 @@
+# Her gönderimde depodaki izlenen dosyalarda sır taraması (anahtar/token deseni, veritabanı, imza dosyası, .env...).
+# Yalnız standart Python; paket kurulmaz, ağa çıkılmaz. Bulgu satırında sırrın kendisi yazılmaz. Birkaç saniye sürer.
+name: Sır taraması
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sir-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Sır taraması
+        run: python3 araclar/sir_tarama.py

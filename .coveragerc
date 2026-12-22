@@ -1,0 +1,22 @@
+# Satir kapsami (CI linux isi: coverage run -m pytest; coverage report). Telefon (Kotlin) ve testlerin kendisi disarida.
+[run]
+source =
+    app
+    core
+    services
+    database
+    ui
+    eklentiler
+    takipkamera
+    araclar
+omit =
+    tests/*
+    telefon/*
+    */__pycache__/*
+
+[report]
+# Linux'ta Windows'a ozgu yollar (winreg, ctypes.windll) ve opencv/mediapipe isteyen kamera kodu calismaz; alt sinir
+# bu ortamda olculen degerin biraz altindadir. Kapsam dusurulmesin; yukseldikce sinir de yukseltilir.
+fail_under = 80
+skip_empty = True
+precision = 1

@@ -1,0 +1,260 @@
+# Bilgisayar (Python/Qt) testlerini GitHub'ın sunucusunda, ekransız Qt ile çalıştırır.
+# - linux: HER dalda her gönderimde ve her PR'da (ucuz; "not yavas"). İş akışı güvenlik testleri için PyYAML kurulur;
+#   PowerShell betikleri (kurulum, SYSTEM olarak çalışan site yardımcısı) pwsh ile sözdizimi + statik denetimden geçer.
+# - windows: PR'da, main'e gönderimde, her gece (main) ve elle (Windows dakikaları 2 kat sayılır). Windows'a özgü
+#   testler (PowerShell 5.1 site yardımcısı, DPAPI, kayıt defteri) burada koşar; install.ps1 Windows PowerShell 5.1 ile
+#   baştan sona denenir.
+# - windows-yardimci: main dışındaki HER dala gönderimde, yalnız SYSTEM olarak hosts yazan site yardımcısının davranış
+#   testleri (Linux'ta atlanırlar; en kritik güvenlik bileşeni dal gönderimlerinde de sınansın). Kısa iş.
+# - "yavas" işaretli testler (gerçek saatle sayaç, ikinci örnek, Claude CLI zaman aşımı, odak modu, kamera bekçisi):
+#   her gece ve elle çalıştırmada hem linux-yavas işinde hem windows işinde ayrı bir adımda koşar.
+# - Satır kapsamı linux işinde ölçülür (.coveragerc); alt sınırın altına düşerse iş kırılır.
+name: PC testleri
+
+on:
+  push:
+    paths-ignore: ["telefon/**"]
+  pull_request:
+    paths-ignore: ["telefon/**"]
+  schedule:
+    - cron: "23 1 * * *"   # her gece 01:23 UTC (04:23 TR): varsayılan dalda Windows işinin tamamı
+  workflow_dispatch:
+    inputs:
+      kamera:
+        description: "Kurulum betiğini kamera takibi (E cevabı) ile de dene"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Windows'a özgü testler Linux'ta atlanır (skipif); kalan her şey (arayüz akışları dahil) burada koşar.
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Qt'nin ekransız çalışması için sistem kitaplıkları
+        run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Python paketleri (PySide6 + numpy + pytest + PyYAML + coverage; sürümler requirements-sabit.txt'ten)
+        run: python -m pip install -q -c requirements-sabit.txt PySide6 numpy pytest pyyaml coverage
+      - name: PowerShell betikleri (sözdizimi; site yardımcısı SYSTEM olarak çalışır)
+        shell: pwsh
+        run: |
+          $hatali = 0
+          Get-ChildItem -Recurse -Filter *.ps1 -Path . | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } | ForEach-Object {
+            $tokens = $null; $hatalar = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$hatalar) | Out-Null
+            if ($hatalar) { $hatali++; $hatalar | ForEach-Object { Write-Host "::error file=$($_.Extent.File),line=$($_.Extent.StartLineNumber)::$($_.Message)" } }
+            else { Write-Host "tamam: $($_.Name)" }
+          }
+          if ($hatali) { exit 1 }
+      - name: Testler
+        env:
+          CARBON_CI_YAML_ZORUNLU: "1"   # PyYAML yoksa iş akışı güvenlik testleri atlanmasın, kırılsın
+        run: python -m coverage run -m pytest -q -p no:cacheprovider -m "not yavas" -rfE 2>&1 | tee pytest-linux.txt; exit ${PIPESTATUS[0]}
+      - name: Kapsam raporu (alt sınır .coveragerc'de)
+        if: ${{ !cancelled() }}
+        run: python -m coverage report 2>&1 | tee kapsam-linux.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: pytest-sonuc-linux
+          path: |
+            pytest-linux.txt
+            kapsam-linux.txt
+
+  # Her gece ve elle: "yavas" işaretli testler (gerçek süreç / gerçek saat bekleyenler). Hızlı işlerde atlanırlar.
+  linux-yavas:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Qt'nin ekransız çalışması için sistem kitaplıkları
+        run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Python paketleri (PySide6 + numpy + pytest + PyYAML; sürümler requirements-sabit.txt'ten)
+        run: python -m pip install -q -c requirements-sabit.txt PySide6 numpy pytest pyyaml
+      - name: Yavaş testler
+        run: python -m pytest -q -p no:cacheprovider -m yavas -rfEs 2>&1 | tee pytest-yavas-linux.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: pytest-sonuc-linux-yavas
+          path: pytest-yavas-linux.txt
+
+  windows:
+    if: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONIOENCODING: utf-8  # yalnız çıktı; dosya kodlaması kullanıcının makinesi gibi yerel kalır
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.11"
+      # cryptography yalniz testte: uretimdeki Windows CNG kripto yolunu bagimsiz ikinci uygulamayla karsilastirir
+      # (tests/test_telefon_esitleme_kripto.py::test_arka_uclar_ayni_girdiye_ayni_cikti). Uygulamaya kurulmaz.
+      - name: Python paketleri (PySide6 + numpy + pytest + PyYAML; surumler requirements-sabit.txt'ten; testte cryptography)
+        run: python -m pip install -q -c requirements-sabit.txt PySide6 numpy pytest pyyaml cryptography
+      - name: Testler
+        shell: bash
+        env:
+          CARBON_CI_YAML_ZORUNLU: "1"
+          CARBON_CI_KRIPTO_KARSILASTIR: "1"   # iki kripto arka ucu yoksa test atlanmaz, kalir
+        run: python -m pytest -q -p no:cacheprovider -m "not yavas" -rfE --continue-on-collection-errors 2>&1 | tee pytest-win.txt; exit ${PIPESTATUS[0]}
+      - name: Yavaş testler (gece ve elle)
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        shell: bash
+        run: python -m pytest -q -p no:cacheprovider -m yavas -rfEs 2>&1 | tee pytest-win-yavas.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: pytest-sonuc-windows
+          path: |
+            pytest-win.txt
+            pytest-win-yavas.txt
+          if-no-files-found: ignore
+      - name: Kurulum betiği (install.ps1) denemesi
+        if: ${{ !cancelled() }}    # testlerden biri kırılsa da kurulum denenir
+        shell: powershell
+        env:
+          CARBON_KAMERA_CEVAP: H   # kamera sorusuna "H" cevabı
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hedef = Join-Path $env:RUNNER_TEMP 'carbon-kurulum'
+          & ([scriptblock]::Create((Get-Content .\install.ps1 -Raw -Encoding UTF8))) -Kaynak . -Klasor $hedef -Acma
+          $py = Join-Path $hedef '.venv\Scripts\python.exe'
+          Push-Location $hedef
+          & $py -c "import PySide6, app.main; print('ice aktarma tamam')"
+          if ($LASTEXITCODE -ne 0) { throw 'Kurulan uygulama ice aktarilamadi' }
+          Pop-Location
+          $lnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Carbon.lnk'
+          if (-not (Test-Path $lnk)) { throw 'Baslat menusu kisayolu yok' }
+          if (Test-Path (Join-Path $hedef 'tests')) { throw 'tests klasoru kopyalanmamaliydi' }
+          if (Test-Path (Join-Path $hedef 'araclar\saldiri')) { throw 'saldiri benzetim araci kullanici kurulumuna girmemeli' }
+          foreach ($g in 'CLAUDE.md', 'koc', 'eklentiler\_ornek_asistan', 'takipkamera\kamera_testi.py', '.kurulum_yedek') {
+            if (Test-Path (Join-Path $hedef $g)) { throw "Gelistirici ogesi / yedek kurulumda kaldi: $g" }
+          }
+          if (-not (Test-Path (Join-Path $hedef '.carbon_kurulum_listesi.txt'))) { throw 'kurulum listesi yazilmadi' }
+          $surum = & $py -c "import PySide6; print(PySide6.__version__)"
+          if ($surum -ne '6.12.1') { throw "PySide6 sabit surumde degil: $surum" }
+          if (Test-Path (Join-Path $hedef '.venv\Lib\site-packages\torch')) { throw 'H cevabinda kamera paketleri kurulmamaliydi' }
+          if (Test-Path (Join-Path $hedef 'takipkamera\yolo11x.pt')) { throw 'H cevabinda model indirilmemeliydi' }
+          # Ikinci calistirma = guncelleme (-KameraYok ile, sorusuz): veri dosyasi yerinde kalmali; depoda artik olmayan
+          # (onceki kurulumun yazdigi) dosya ve bosalan eklenti klasoru silinmeli; kullanicinin kendi dosyasi kalmali
+          Set-Content -Path (Join-Path $hedef 'derslik.db') -Value 'deneme'
+          New-Item -ItemType Directory -Path (Join-Path $hedef 'eklentiler\kaldirilan') -Force | Out-Null
+          Set-Content -Path (Join-Path $hedef 'eklentiler\kaldirilan\__init__.py') -Value '# eski'
+          Add-Content -Path (Join-Path $hedef '.carbon_kurulum_listesi.txt') -Value 'eklentiler\kaldirilan\__init__.py'
+          Set-Content -Path (Join-Path $hedef 'kullanici_notu.txt') -Value 'benim'
+          New-Item -ItemType Directory -Path (Join-Path $hedef 'araclar\saldiri') -Force | Out-Null
+          Set-Content -Path (Join-Path $hedef 'araclar\saldiri\eski.py') -Value '# eski surumden kalan'
+          $env:CARBON_KAMERA_CEVAP = ''
+          & ([scriptblock]::Create((Get-Content .\install.ps1 -Raw -Encoding UTF8))) -Kaynak . -Klasor $hedef -Acma -KameraYok
+          if ((Get-Content (Join-Path $hedef 'derslik.db')) -ne 'deneme') { throw 'Guncelleme veriyi degistirdi' }
+          if (Test-Path (Join-Path $hedef 'eklentiler\kaldirilan')) { throw 'Yeni surumde silinen eklenti kurulumda kaldi' }
+          if (-not (Test-Path (Join-Path $hedef 'kullanici_notu.txt'))) { throw 'Kurulumun yazmadigi dosya silindi' }
+          if (Test-Path (Join-Path $hedef 'araclar\saldiri')) { throw 'Eski surumden kalan saldiri araci silinmedi' }
+          # Kilitli dosya: kopya yarida kalirsa onceki surum geri yuklenmeli, kurulum listesi degismemeli
+          $kilitli = Join-Path $hedef 'app\main.py'
+          $once = Get-FileHash $kilitli
+          $listeOnce = Get-FileHash (Join-Path $hedef '.carbon_kurulum_listesi.txt')
+          Add-Content -Path (Join-Path $hedef 'README.md') -Value 'yerel degisiklik'
+          $readmeOnce = Get-FileHash (Join-Path $hedef 'README.md')
+          $akis = [IO.File]::Open($kilitli, 'Open', 'Read', 'None')
+          $durdu = $false
+          try {
+            & ([scriptblock]::Create((Get-Content .\install.ps1 -Raw -Encoding UTF8))) -Kaynak . -Klasor $hedef -Acma -KameraYok
+          } catch { $durdu = $true } finally { $akis.Close() }
+          if (-not $durdu) { throw 'Kilitli dosyada kurulum durmaliydi' }
+          if ((Get-FileHash (Join-Path $hedef 'README.md')).Hash -ne $readmeOnce.Hash) { throw 'Yarim kopyada degisen dosya geri yuklenmedi' }
+          if ((Get-FileHash $kilitli).Hash -ne $once.Hash) { throw 'Kilitli dosya degisti' }
+          if ((Get-FileHash (Join-Path $hedef '.carbon_kurulum_listesi.txt')).Hash -ne $listeOnce.Hash) { throw 'Kurulum listesi yarim kopyada degisti' }
+          if (Test-Path (Join-Path $hedef '.kurulum_yedek')) { throw 'Yedek klasoru kaldi' }
+          Write-Host 'Kurulum betigi denemesi gecti'
+
+  # main dışındaki dallarda her gönderimde: SYSTEM yardımcısı (PowerShell 5.1) testleri. Windows işinin tamamı yalnız
+  # PR/main/gece koştuğu için bu bileşen dal gönderimlerinde de sınanır.
+  windows-yardimci:
+    if: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Python paketleri (PySide6 + pytest + PyYAML; sürümler requirements-sabit.txt'ten)
+        run: python -m pip install -q -c requirements-sabit.txt PySide6 numpy pytest pyyaml
+      - name: Site yardımcısı testleri
+        shell: bash
+        env:
+          CARBON_CI_PS51_ZORUNLU: "1"   # PowerShell 5.1 yoksa testler atlanmasın, kırılsın
+        run: python -m pytest -q -p no:cacheprovider -rfEs tests/test_site_yardimci.py tests/test_site_engeli_entegrasyon.py 2>&1 | tee pytest-yardimci.txt; exit ${PIPESTATUS[0]}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: pytest-sonuc-windows-yardimci
+          path: pytest-yardimci.txt
+
+  # Elle çalıştırılır (kamera seçeneği işaretliyken): kurulum betiğinin kamera sorusuna "E" cevabı. Sunucuda NVIDIA
+  # kartı olmadığı için işlemci yolu denenir; paketler, modeller ve kamera kodunun içe aktarılması doğrulanır.
+  kamera-kurulumu:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.kamera }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Kurulum betiği, kamera takibi "E"
+        shell: powershell
+        env:
+          CARBON_KAMERA_CEVAP: E
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hedef = Join-Path $env:RUNNER_TEMP 'carbon-kamera'
+          & ([scriptblock]::Create((Get-Content .\install.ps1 -Raw -Encoding UTF8))) -Kaynak . -Klasor $hedef -Acma
+          foreach ($m in 'yolo11x.pt', 'yolo11x-pose.pt', 'hand_landmarker.task') {
+            if (-not (Test-Path (Join-Path $hedef "takipkamera\$m"))) { throw "Model yok: $m" }
+          }
+          $py = Join-Path $hedef '.venv\Scripts\python.exe'
+          Push-Location $hedef
+          & $py -c "import torch, cv2, mediapipe, ultralytics; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+          if ($LASTEXITCODE -ne 0) { throw 'Kamera paketleri ice aktarilamadi' }
+          & $py -c "from ultralytics import YOLO; m = YOLO('takipkamera/yolo11x.pt'); print('model acildi', len(m.names))"
+          if ($LASTEXITCODE -ne 0) { throw 'YOLO modeli acilamadi' }
+          Pop-Location
+          Write-Host 'Kamera kurulumu denemesi gecti'

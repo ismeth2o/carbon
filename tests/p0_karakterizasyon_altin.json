@@ -1,0 +1,2206 @@
+{
+ "s_mola_asim_devam": {
+  "iz": [
+   {
+    "adim": "baslat",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "tik",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     101
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "01:41"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "mola",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     916,
+     0,
+     false,
+     0,
+     101
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 15 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "tik1",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     1,
+     0,
+     false,
+     0,
+     101
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [],
+    "zaman": [
+     "00:01"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "sure_doldu",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     true,
+     0,
+     101
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Mola süresi doldu · Aşım 0 dk — çalışmaya dönmek için Devam'a bas"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "asim3",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     6,
+     true,
+     0,
+     101
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Mola süresi doldu · Aşım 2 sn — çalışmaya dönmek için Devam'a bas",
+     "Mola süresi doldu · Aşım 4 sn — çalışmaya dönmek için Devam'a bas",
+     "Mola süresi doldu · Aşım 6 sn — çalışmaya dönmek için Devam'a bas"
+    ],
+    "zaman": [
+     "00:02",
+     "00:04",
+     "00:06"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "devam",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     101
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "tik_calisma",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     152
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "02:32"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "durdur",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Oturum tamamlandı"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     900,
+     "work",
+     null
+    ],
+    [
+     16,
+     "work",
+     "oturum:1"
+    ],
+    [
+     -916,
+     "planned_break",
+     null
+    ],
+    [
+     -12,
+     "penalty",
+     "break_stop_*"
+    ],
+    [
+     9,
+     "penalty_clear",
+     "oturum:1"
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [
+    [
+     1,
+     "work",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:01:40+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:01:40+03:00",
+     "BUGUNT10:01:43+03:00"
+    ],
+    [
+     1,
+     "work",
+     "BUGUNT10:01:43+03:00",
+     "BUGUNT10:02:33+03:00"
+    ]
+   ],
+   "oturum": [
+    [
+     1,
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:02:33+03:00",
+     150
+    ]
+   ],
+   "kamera": [],
+   "ceza": [
+    [
+     1,
+     6,
+     12
+    ]
+   ],
+   "bakiye": -3
+  }
+ },
+ "s_mola_asim_durdur_ve_dugmeler": {
+  "iz": [
+   {
+    "adim": "baslat",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "duraklat",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     1800
+    ],
+    "dugme": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "devam",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     1800
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "mola",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     310,
+     0,
+     false,
+     0,
+     1860
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 5 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "asim2",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     2,
+     true,
+     0,
+     1860
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Mola süresi doldu · Aşım 0 dk — çalışmaya dönmek için Devam'a bas",
+     "Mola süresi doldu · Aşım 1 sn — çalışmaya dönmek için Devam'a bas",
+     "Mola süresi doldu · Aşım 2 sn — çalışmaya dönmek için Devam'a bas"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00",
+     "00:01",
+     "00:02"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "durdur_asim",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "MOLA BITTI",
+     "Oturum tamamlandı"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "durdur_ders",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "mola2",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": [
+     [
+      "warning",
+      "Uyarı",
+      "Mola bakiyeniz yok (-4 sn)."
+     ]
+    ]
+   },
+   {
+    "adim": "tik_sifir",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "mola3_bakiye_yok",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": [
+     [
+      "warning",
+      "Uyarı",
+      "Mola bakiyeniz yok (-4 sn)."
+     ]
+    ]
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     300,
+     "work",
+     "oturum:1"
+    ],
+    [
+     10,
+     "work",
+     "oturum:1"
+    ],
+    [
+     -310,
+     "planned_break",
+     null
+    ],
+    [
+     -4,
+     "penalty",
+     "break_stop_*"
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [
+    [
+     1,
+     "work",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:30:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:30:00+03:00",
+     "BUGUNT10:30:00+03:00"
+    ],
+    [
+     1,
+     "work",
+     "BUGUNT10:30:00+03:00",
+     "BUGUNT10:31:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:31:00+03:00",
+     "BUGUNT10:31:00+03:00"
+    ]
+   ],
+   "oturum": [
+    [
+     1,
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:31:00+03:00",
+     1860
+    ]
+   ],
+   "kamera": [],
+   "ceza": [
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   "bakiye": -4
+  }
+ },
+ "s_iade": {
+  "iz": [
+   {
+    "adim": "mola",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     900,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 15 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "devam_iade",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "mola2",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     600,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 10 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "temizle",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "mola3",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     100,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 1 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "durdur_iade_hata",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     50,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "MOLA BITTI"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "bekleyen_iade",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     900,
+     "work",
+     null
+    ],
+    [
+     -900,
+     "planned_break",
+     null
+    ],
+    [
+     600,
+     "break_refund",
+     null
+    ],
+    [
+     -600,
+     "planned_break",
+     null
+    ],
+    [
+     100,
+     "break_refund",
+     null
+    ],
+    [
+     -100,
+     "planned_break",
+     null
+    ],
+    [
+     50,
+     "break_refund",
+     null
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [],
+   "oturum": [],
+   "kamera": [],
+   "ceza": [],
+   "bakiye": 50
+  }
+ },
+ "s_ihtiyac": {
+  "iz": [
+   {
+    "adim": "baslat",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac1",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     true,
+     300,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "etiket": [
+     "IHTIYAC MOLASI (5 dk) · kalan hak: 1"
+    ],
+    "zaman": [
+     "05:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "mola_red",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     true,
+     300,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac_tekrar",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     true,
+     300,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac_bitti",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "IHTIYAC MOLASI BITTI",
+     "İhtiyaç molası bitti — çalışmaya dönmek için Devam'a bas"
+    ],
+    "zaman": [
+     "00:01",
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac2",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     true,
+     300,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true
+    ],
+    "etiket": [
+     "IHTIYAC MOLASI (5 dk) · kalan hak: 0"
+    ],
+    "zaman": [
+     "05:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac2_durdur",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Ihtiyac molasi durduruldu",
+     "Oturum tamamlandı"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "ihtiyac3_red",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": [
+     [
+      "warning",
+      "Uyarı",
+      "Bugünkü 2 ihtiyaç molası hakkın doldu.\nHak, gün başlangıcında yenilenir."
+     ]
+    ]
+   },
+   {
+    "adim": "mola",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     600,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [
+     "MOLA: 10 dk"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "mola_surerken_ihtiyac",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     600,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     false
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": [
+     [
+      "information",
+      "Mola sürüyor",
+      "Mola sürüyor; ihtiyaç molası mola bitince kullanılabilir."
+     ]
+    ]
+   },
+   {
+    "adim": "mola_durdur",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "MOLA BITTI"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     600,
+     "work",
+     null
+    ],
+    [
+     -600,
+     "planned_break",
+     null
+    ],
+    [
+     600,
+     "break_refund",
+     null
+    ]
+   ],
+   "ihtiyac": [
+    [
+     1,
+     300,
+     0
+    ],
+    [
+     1,
+     200,
+     0
+    ]
+   ],
+   "zaman_cizelgesi": [
+    [
+     1,
+     "work",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:00:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:00:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:00:00+03:00"
+    ]
+   ],
+   "oturum": [
+    [
+     1,
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:00:00+03:00",
+     0
+    ]
+   ],
+   "kamera": [],
+   "ceza": [],
+   "bakiye": 600
+  }
+ },
+ "s_kamera": {
+  "iz": [
+   {
+    "adim": "baslat",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "phone_seen",
+    "bayrak": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     11
+    ],
+    "dugme": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Telefon algılandı · durduruldu"
+    ],
+    "zaman": [
+     "00:11"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "phone_gone",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     11
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "person_lost",
+    "bayrak": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     22
+    ],
+    "dugme": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Kişi yok · durduruldu"
+    ],
+    "zaman": [
+     "00:22"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "person_seen",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     22
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "phone_gone",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     33
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "00:33"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "person_seen",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     44
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [
+     "00:44"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "asim",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     1,
+     true,
+     0,
+     44
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "MOLA: 5 dk",
+     "Mola süresi doldu · Aşım 0 dk — çalışmaya dönmek için Devam'a bas",
+     "Mola süresi doldu · Aşım 1 sn — çalışmaya dönmek için Devam'a bas"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00",
+     "00:01"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "asimda_kamera",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     2,
+     true,
+     0,
+     44
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Mola süresi doldu · Aşım 2 sn — çalışmaya dönmek için Devam'a bas",
+     "Telefon algılandı · durduruldu"
+    ],
+    "zaman": [
+     "00:02"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "asimda_kisi",
+    "bayrak": [
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     0,
+     2,
+     true,
+     0,
+     44
+    ],
+    "dugme": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Kişi yok · durduruldu"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "devam",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     44
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     1,
+     "work",
+     "oturum:1"
+    ],
+    [
+     2,
+     "work",
+     "oturum:1"
+    ],
+    [
+     300,
+     "work",
+     null
+    ],
+    [
+     3,
+     "work",
+     "oturum:1"
+    ],
+    [
+     -306,
+     "planned_break",
+     null
+    ],
+    [
+     -4,
+     "penalty",
+     "break_stop_*"
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [
+    [
+     1,
+     "work",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:00:10+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:00:10+03:00",
+     "BUGUNT10:00:20+03:00"
+    ],
+    [
+     1,
+     "work",
+     "BUGUNT10:00:20+03:00",
+     "BUGUNT10:00:30+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:00:30+03:00",
+     "BUGUNT10:00:40+03:00"
+    ],
+    [
+     1,
+     "work",
+     "BUGUNT10:00:40+03:00",
+     "BUGUNT10:01:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:01:00+03:00",
+     "BUGUNT10:01:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:01:00+03:00",
+     "BUGUNT10:01:00+03:00"
+    ],
+    [
+     1,
+     "paused",
+     "BUGUNT10:01:00+03:00",
+     "BUGUNT10:01:00+03:00"
+    ],
+    [
+     1,
+     "work",
+     "BUGUNT10:01:00+03:00",
+     null
+    ]
+   ],
+   "oturum": [
+    [
+     1,
+     "BUGUNT10:00:00+03:00",
+     null,
+     null
+    ]
+   ],
+   "kamera": [
+    [
+     "phone_seen",
+     1
+    ],
+    [
+     "phone_gone",
+     1
+    ],
+    [
+     "person_lost",
+     1
+    ],
+    [
+     "person_seen",
+     1
+    ],
+    [
+     "phone_gone",
+     1
+    ],
+    [
+     "person_seen",
+     1
+    ],
+    [
+     "phone_seen",
+     1
+    ],
+    [
+     "phone_gone",
+     1
+    ]
+   ],
+   "ceza": [
+    [
+     1,
+     2,
+     4
+    ]
+   ],
+   "bakiye": -4
+  }
+ },
+ "s_sifirla": {
+  "iz": [
+   {
+    "adim": "baslat",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     121
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [
+     "02:01"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "durdur",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Oturum tamamlandı"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "baslat2",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat"
+    ],
+    "zaman": [],
+    "mesaj": []
+   },
+   {
+    "adim": "gunu_sifirla_oturumda",
+    "bayrak": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": [
+     [
+      "information",
+      "Günü sıfırla",
+      "Önce oturumu ya da molayı bitir; gün ancak boştayken sıfırlanır."
+     ]
+    ]
+   },
+   {
+    "adim": "durdur2",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Oturum tamamlandı"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": []
+   },
+   {
+    "adim": "gunu_sifirla",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Başlamaya hazır"
+    ],
+    "zaman": [
+     "00:00"
+    ],
+    "mesaj": [
+     [
+      "question",
+      "Günü sıfırla",
+      "Bugüne ait tüm çalışma oturumları silinsin mi?"
+     ],
+     [
+      "information",
+      "Başarılı",
+      "Bugünkü veriler sıfırlandı."
+     ]
+    ]
+   },
+   {
+    "adim": "ozet",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [],
+    "zaman": [],
+    "mesaj": []
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     20,
+     "work",
+     "oturum:1"
+    ],
+    [
+     5,
+     "work",
+     "oturum:2"
+    ],
+    [
+     -20,
+     "odul_iptal",
+     "oturum:1"
+    ],
+    [
+     -5,
+     "odul_iptal",
+     "oturum:2"
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [],
+   "oturum": [],
+   "kamera": [],
+   "ceza": [],
+   "bakiye": 0
+  }
+ },
+ "s_ozet": {
+  "iz": [
+   {
+    "adim": "ozet",
+    "bayrak": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     0,
+     0,
+     false,
+     0,
+     0
+    ],
+    "dugme": [
+     true,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "etiket": [
+     "Çalışılıyor · Mat",
+     "Oturum tamamlandı",
+     "MOLA: 20 dk"
+    ],
+    "zaman": [
+     "00:00",
+     "00:00"
+    ],
+    "mesaj": [],
+    "ozet": [
+     "33 dk 20 sn",
+     "10 dk 33 sn",
+     "1 sa 2 dk",
+     "33 dk 20 sn",
+     " / 4 sa 0 dk · %13",
+     13,
+     1,
+     "Mat"
+    ]
+   }
+  ],
+  "db": {
+   "hareket": [
+    [
+     900,
+     "work",
+     null
+    ],
+    [
+     333,
+     "work",
+     "oturum:1"
+    ],
+    [
+     -1233,
+     "planned_break",
+     null
+    ],
+    [
+     600,
+     "break_refund",
+     null
+    ]
+   ],
+   "ihtiyac": [],
+   "zaman_cizelgesi": [
+    [
+     1,
+     "work",
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:33:20+03:00"
+    ]
+   ],
+   "oturum": [
+    [
+     1,
+     "BUGUNT10:00:00+03:00",
+     "BUGUNT10:33:20+03:00",
+     2000
+    ]
+   ],
+   "kamera": [],
+   "ceza": [],
+   "bakiye": 600
+  }
+ }
+}

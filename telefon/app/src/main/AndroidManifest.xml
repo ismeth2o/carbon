@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ag/: PC ile yerel Wi-Fi eşitlemesi (HTTP + UDP keşif yayını). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- engel/: VPN servisi ön planda koşar. VPN uygulamaları için tür systemExempted (API 34+). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- Tek kalıcı ders/engel bildirimi (API 33+ çalışma zamanı izni). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- engel/ (bulgu 4): saatli engel sınır alarmı kesin olsun ve arka plandan ön plan servisi (VPN) başlatabilsin.
+         Kullanıcı izni (Android 13'te kurulumda verilidir; 14+'da saatli engel varken uygulama sistemin izin sayfasını
+         en çok haftada bir açar: AnaEtkinlik.izinleriDenetle). İzin yoksa pencereli alarm. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- engel/: cihaz açılınca süren engeli (elle süresiz, ders, PC kirası) geri kurmak için. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".OpusUygulama"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@drawable/ic_uygulama"
+        android:label="@string/uygulama_adi"
+        android:supportsRtl="true"
+        android:theme="@style/Tema.Opus">
+
+        <activity
+            android:name=".AnaEtkinlik"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- engel/ sahibi. Yalnız sistem bağlanabilir (BIND_VPN_SERVICE). -->
+        <service
+            android:name=".engel.OpusVpnServisi"
+            android:exported="false"
+            android:foregroundServiceType="systemExempted"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <!-- engel/ sahibi. Dışa kapalı: yalnız sistem yayınları (açılış, paket güncellemesi) ulaşır. -->
+        <receiver
+            android:name=".engel.AcilisAlicisi"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- engel/: saatli engel sınır alarmı (izin varsa kesin, yoksa pencereli). Dışa kapalı: yalnız uygulamanın kendi açık
+             ve değişmez PendingIntent'i ulaşır; açılışta AcilisAlicisi alarmı yeniden kurar. -->
+        <receiver
+            android:name=".engel.TakvimAlicisi"
+            android:exported="false" />
+
+        <!-- Aşama 2 · ui/: bildirim ve widget tuşları. Dışa kapalı: yalnız uygulamanın kendi PendingIntent'leri. -->
+        <receiver
+            android:name=".ui.bildirim.SayacEylemAlicisi"
+            android:exported="false" />
+
+        <!-- ui/: planlı saat hatırlatması (inexact alarm, yeni izin yok), "Başla" tuşu; açılışta / güncellemede yeniden
+             kurulur. Dışa kapalı: yalnız uygulamanın kendi PendingIntent'leri ve sistem yayınları ulaşır. -->
+        <receiver
+            android:name=".ui.bildirim.PlanliHatirlatmaAlicisi"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Aşama 3 · ui/: dürtü kartı "10 dk sonra tekrar sor" (inexact alarm, yeni izin yok). Dışa kapalı, intent-filter
+             yok: yalnız uygulamanın kendi açık, değişmez PendingIntent'i ulaşır. -->
+        <receiver
+            android:name=".ui.ana.DurtuHatirlatmaAlicisi"
+            android:exported="false" />
+        <!-- Aşama 3 (A3) · ui/: saatli engelden ~10 dk önce odak sorusu (inexact alarm, yeni izin yok), "Başla" ve
+             "…'te sor" tuşları; açılışta / güncellemede yeniden kurulur. Dışa kapalı: yalnız uygulamanın kendi
+             PendingIntent'leri ve sistem yayınları ulaşır. -->
+        <receiver
+            android:name=".ui.bildirim.OdakBaslangiciAlicisi"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Günlük kullanım (M) · ui/: mola hatırlatması yedek alarmı (inexact alarm, yeni izin yok). Dışa kapalı,
+             intent-filter yok: yalnız uygulamanın kendi açık, değişmez PendingIntent'i ulaşır. -->
+        <receiver
+            android:name=".ui.bildirim.MolaAlicisi"
+            android:exported="false" />
+
+        <!-- Tur 3 · ui/: sayaç tazeleme alarmı (mola bitişi kesin, hedef ve gün dönümü pencereli; Doze'da delay ilerlemez)
+             ve kaydırılan ders bildiriminin yeniden yayını. Dışa kapalı, intent-filter yok: yalnız uygulamanın kendi
+             açık, değişmez PendingIntent'i ulaşır. -->
+        <receiver
+            android:name=".ui.bildirim.SayacTazelemeAlicisi"
+            android:exported="false" />
+
+        <!-- Aşama 2 · ui/: ana ekran widget'ı. -->
+        <receiver
+            android:name=".ui.pencere.SayacPenceresi"
+            android:exported="false"
+            android:label="@string/uygulama_adi">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/pencere_sayac_bilgi" />
+        </receiver>
+
+        <!-- Aşama 2 · engel/: uygulama içi engel. Yalnız sistem bağlanabilir; kullanıcı Erişilebilirlik'ten açar. -->
+        <service
+            android:name=".engel.UygulamaIciServis"
+            android:exported="false"
+            android:label="@string/erisilebilirlik_etiket"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/uygulama_ici_engel" />
+        </service>
+
+        <!-- Aşama 2 · arkaplan/: uygulama kapalıyken düzenli eşitleme (JobScheduler; yalnız sistem bağlanabilir). -->
+        <service
+            android:name=".arkaplan.EsitlemeIsi"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>
